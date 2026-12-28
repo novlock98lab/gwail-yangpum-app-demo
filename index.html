@@ -333,10 +333,10 @@ button{cursor:pointer}
   max-width:var(--maxw);
   margin:0 auto;
   height:56px;
-  padding:0 12px 0 16px;
+  padding:0 8px 0 14px;
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:5px;
 }
 .hdr-brand{
   border:0;
@@ -366,37 +366,69 @@ button{cursor:pointer}
 .store-pill{
   display:inline-flex;
   align-items:center;
-  gap:3px;
+  gap:2px;
   min-height:44px;
-  padding:0 8px;
+  padding:0 4px 0 0;
   border:0;
   background:transparent;
-  font-size:13.5px;
+  font-size:13px;
   font-weight:700;
   color:var(--text2);
   white-space:nowrap;
+  flex:none;
 }
 .store-pill::before{
   content:'';
   width:1px;
   height:14px;
   background:var(--line2);
-  margin-right:8px;
+  margin-right:5px;
+  flex:none;
+}
+.kq-pill{
+  min-height:44px;
+  padding:0;
+  border:0;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+}
+.kq-pill-in{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  height:30px;
+  padding:0 8px;
+  border-radius:999px;
+  background:#FEE500;
+  color:#191919;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+  line-height:1;
+}
+.kq-pill-in .ico{width:12px;height:12px}
+.kq-pill:active .kq-pill-in{filter:brightness(.95)}
+@media (max-width:339px){
+  .kq-pill-in span{display:none}
 }
 .store-pill .ico{width:15px;height:15px;color:var(--muted)}
 .sp{flex:1}
 .sess-btn{
   min-height:44px;
-  padding:0 10px;
+  padding:0 6px;
   border:0;
   background:transparent;
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  font-size:12px;
+  gap:4px;
+  font-size:11.5px;
   font-weight:700;
   color:var(--muted);
   white-space:nowrap;
+  flex:none;
 }
 .sess-dot{
   width:8px;
@@ -1460,6 +1492,174 @@ button{cursor:pointer}
   white-space:nowrap;
 }
 
+/* ---------- v6: Kakao inquiry · Channel add · Dasan block · Alimtalk ---------- */
+.kq-btn{
+  width:100%;
+  min-height:48px;
+  border:0;
+  border-radius:10px;
+  background:#FEE500;
+  color:#191919;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.kq-btn .ico{width:18px;height:18px}
+.kq-btn:active{filter:brightness(.95)}
+.kq-card{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  padding:13px 14px;
+  border:1.5px solid var(--line2);
+  border-radius:12px;
+  background:var(--card);
+  text-align:left;
+}
+.kq-card.on{
+  border-color:var(--text);
+  background:var(--soft2);
+  box-shadow:inset 0 0 0 1px var(--text);
+}
+.kq-ico{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:#FEE500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.kq-ico svg{width:19px;height:19px}
+.kq-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kq-meta strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.kq-meta span{font-size:12px;color:var(--muted);line-height:1.3}
+.kq-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--faint);flex:none}
+.kq-card.on .kq-radio{border-color:var(--text);background:var(--text);box-shadow:inset 0 0 0 3px var(--card)}
+.kq-note{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--soft);
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.45;
+}
+.kq-note .ico{width:15px;height:15px;margin-top:1px;color:var(--muted)}
+.sheet-foot a.btn-primary{flex:none;text-decoration:none}
+.ch-card{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:13px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--soft2);
+}
+.ch-ico{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:#FEE500;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.ch-ico svg{width:21px;height:21px}
+.ch-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ch-meta strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.ch-meta span{font-size:11.5px;color:var(--muted);line-height:1.35}
+.ch-note{
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  padding:10px 12px;
+  border-radius:10px;
+  background:var(--soft);
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.45;
+}
+.ch-note .ico{width:16px;height:16px;margin-top:1px;flex:none;color:var(--text2)}
+.dasan-banner{
+  margin:10px 16px 0;
+  padding:12px 14px;
+  border-radius:12px;
+  background:var(--amber-soft);
+  border:1px solid rgb(138 83 0 / .28);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.dasan-banner .db-tag{
+  align-self:flex-start;
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:4px;
+  background:var(--amber);
+  color:#FFFFFF;
+}
+.dasan-banner strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.dasan-banner p{font-size:12.5px;color:var(--text2);line-height:1.45}
+.dasan-banner .db-btn{
+  align-self:flex-start;
+  min-height:40px;
+  padding:0 14px;
+  margin-top:2px;
+  border:0;
+  border-radius:9px;
+  background:var(--amber);
+  color:#FFFFFF;
+  font-size:13px;
+  font-weight:800;
+}
+.dasan-banner .db-btn:active{opacity:.88}
+@media (prefers-color-scheme: dark){
+  .dasan-banner .db-tag,.dasan-banner .db-btn{color:#1A1206}
+}
+.branch-card[disabled]{opacity:.55;cursor:not-allowed;background:var(--soft)}
+.alk-box{gap:10px}
+.alk-msg{
+  border-radius:12px;
+  background:var(--soft);
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.alk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.alk-badge{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#FEE500;
+  color:#191919;
+}
+.alk-txt{font-size:13px;font-weight:600;color:var(--text);line-height:1.55}
+.alk-view-btn{
+  align-self:flex-start;
+  min-height:36px;
+  padding:0 14px;
+  border:1px solid var(--line2);
+  border-radius:8px;
+  background:var(--card);
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--text);
+}
+.alk-view-btn:active{background:var(--soft)}
+
 /* Toast */
 .toast{
   position:fixed;
@@ -1482,6 +1682,10 @@ button{cursor:pointer}
 @media (prefers-color-scheme: dark){
   .toast{background:#F4F4F4;color:#111111}
 }
+body.locked .toast{
+  top:calc(14px + env(safe-area-inset-top, 0px));
+  bottom:auto;
+}
 </style>
 </head>
 <body>
@@ -1494,7 +1698,7 @@ button{cursor:pointer}
         <span class="b-en">SINCE 2003</span>
         <span class="b-ko">과일양품</span>
       </div>
-      <span class="demo-tag">프로토타입 시연</span>
+      <span class="demo-tag">프로토타입 v6</span>
     </div>
 
     <div class="login-hero">
@@ -1539,7 +1743,7 @@ button{cursor:pointer}
       </div>
     </div>
 
-    <p class="login-foot">과일양품 단독 주문 앱 시연본 · 버튼을 누르면 바로 로그인 화면을 체험합니다.</p>
+    <p class="login-foot">과일양품 단독 주문 앱 시연본 v6 · 버튼을 누르면 바로 로그인 화면을 체험합니다.</p>
   </div>
 </section>
 
@@ -1554,6 +1758,12 @@ button{cursor:pointer}
       <button type="button" class="store-pill" id="btn-store">
         <span id="store-label">강동 본점</span>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button type="button" class="kq-pill" id="btn-kakao-inq" aria-label="카카오톡 문의">
+        <span class="kq-pill-in">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" stroke="none" d="M12 3.5c-5.25 0-9.5 3.32-9.5 7.42 0 2.66 1.8 4.99 4.5 6.3l-.95 3.53c-.08.3.26.54.52.36l4.18-2.78c.41.04.83.06 1.25.06 5.25 0 9.5-3.32 9.5-7.42S17.25 3.5 12 3.5z"/></svg>
+          <span>카톡 문의</span>
+        </span>
       </button>
       <div class="sp"></div>
       <button type="button" class="sess-btn" id="btn-session" aria-label="로그인 세션 보기">
@@ -1597,6 +1807,14 @@ button{cursor:pointer}
       </div>
     </div>
 
+    <!-- Dasan branch order-block banner (v6) -->
+    <div class="dasan-banner" id="dasan-banner" hidden role="status">
+      <span class="db-tag">주문 준비 중</span>
+      <strong>2027년 5월 오픈 목표 · 주문 준비 중</strong>
+      <p>다산점은 2027년 5월 오픈 목표 · 주문 준비 중입니다.<br>강동 본점으로 바꿔 주문해 주세요.</p>
+      <button type="button" class="db-btn" data-goto-gangdong>강동 본점으로 바꾸기</button>
+    </div>
+
     <!-- Active Order Bar (after checkout) -->
     <button type="button" class="active-order-bar" id="active-order-bar" hidden>
       <div>
@@ -1624,7 +1842,7 @@ button{cursor:pointer}
     </div>
 
     <p class="main-foot">
-      프로토타입 시연 화면입니다 · 실제 주문 및 결제는 이뤄지지 않습니다.<br>
+      프로토타입 v6 시연 화면입니다 · 실제 주문 및 결제는 이뤄지지 않습니다.<br>
       배달팁(3,000원 / 30,000원 이상 무료)은 시연용 예시이며, 메뉴 가격은 부가세 포함입니다.<br>
       주문 순서: ① 담기 → ② 배송지 등록 → ③ 결제확인 → ④ 결제
     </p>
@@ -1699,6 +1917,7 @@ button{cursor:pointer}
       id: 'gangdong',
       name: '강동 본점',
       fullName: '과일양품 강동 본점',
+      orderable: true,
       shortSub: '영업 중 · 명일동',
       statusText: '영업 중',
       statusCls: 'branch-tag-live',
@@ -1714,12 +1933,13 @@ button{cursor:pointer}
       id: 'dasan',
       name: '다산점',
       fullName: '과일양품 다산점',
-      shortSub: '2027.05 오픈 예정',
-      statusText: '2027.05 예정',
+      orderable: false,
+      shortSub: '오픈 목표 · 준비 중',
+      statusText: '주문 준비 중',
       statusCls: 'branch-tag-pre',
-      hours: '오픈 후 운영시간 등록 예정',
+      hours: '2027년 5월 오픈 목표',
       addr: '경기 남양주시 다산순환로 438 2층',
-      note: '2027년 5월 오픈 목표 · 현재 시연 주문만 체험 가능',
+      note: '2027년 5월 오픈 목표 · 주문 준비 중',
       samples: [
         { key: 'dasan1', label: '남양주 다산1동 (예시)', addr: '경기 남양주시 다산순환로 000 (시연)', detail: '103동 902호', phone: '010-0000-2468', gate: '#5678*' },
         { key: 'jigeum', label: '남양주 지금동 (예시)', addr: '경기 남양주시 다산중앙로 00 (시연)', detail: '301동 1104호', phone: '010-0000-1357', gate: '경비실 호출' }
@@ -1728,18 +1948,25 @@ button{cursor:pointer}
   ];
 
   const branchById = (id) => BRANCHES.find((b) => b.id === id) || BRANCHES[0];
+  const branchOrderable = (id = state.branchId) => branchById(id).orderable !== false;
+  const KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_kMZSn';
+  const KAKAO_ICO_PATH = 'M12 3.5c-5.25 0-9.5 3.32-9.5 7.42 0 2.66 1.8 4.99 4.5 6.3l-.95 3.53c-.08.3.26.54.52.36l4.18-2.78c.41.04.83.06 1.25.06 5.25 0 9.5-3.32 9.5-7.42S17.25 3.5 12 3.5z';
+  const DASAN_BLOCK_MSG = '다산점은 2027년 5월 오픈 목표 · 주문 준비 중입니다. 강동 본점으로 바꿔 주문해 주세요.';
 
-  function renderBranchCards(targetEl, currentId, attrName='data-branch') {
+  function renderBranchCards(targetEl, currentId, attrName='data-branch', opts={}) {
     if (!targetEl) return;
-    targetEl.innerHTML = BRANCHES.map((b) => `
-      <button type="button" class="branch-card ${b.id === currentId ? 'on' : ''}" ${attrName}="${esc(b.id)}" aria-pressed="${b.id === currentId ? 'true' : 'false'}">
+    targetEl.innerHTML = BRANCHES.map((b) => {
+      const blocked = Boolean(opts.disableNonOrderable) && b.orderable === false;
+      return `
+      <button type="button" class="branch-card ${b.id === currentId ? 'on' : ''}" ${attrName}="${esc(b.id)}" aria-pressed="${b.id === currentId ? 'true' : 'false'}" ${blocked ? 'disabled' : ''}>
         <span class="branch-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
         <span class="branch-meta">
           <strong>${esc(b.name)}</strong>
-          <span>${esc(b.shortSub)}</span>
+          <span>${esc(blocked ? '오픈 준비 중' : b.shortSub)}</span>
         </span>
       </button>
-    `).join('');
+    `;
+    }).join('');
   }
 
   const SLIDES = [
@@ -1935,6 +2162,7 @@ button{cursor:pointer}
   function setQty(id, next) {
     const m = itemById(id);
     if (!m || m.soldout) return;
+    if (!branchOrderable()) { openDasanBlockSheet(); return; }
     const v = Math.max(0, Math.min(20, next));
     if (v === 0) {
       delete state.qty[id];
@@ -1960,12 +2188,18 @@ button{cursor:pointer}
   function setBranch(id, showMsg=true) {
     const b = branchById(id);
     if (state.branchId === b.id && showMsg) return;
+    if (b.orderable === false && state.flowStep >= 1 && state.flowStep <= 3) {
+      openDasanBlockSheet();
+      return;
+    }
     state.branchId = b.id;
     lsSet('gyp_branch', b.id);
     syncBranchUI();
+    renderMenu();
+    renderCartBar();
     if (state.flowStep === 1 || state.flowStep === 2 || state.flowStep === 3) renderFlow();
     if (showMsg) {
-      showToast(b.id === 'dasan' ? '다산점 선택 (2027.05 오픈 예정 · 시연용)' : '강동 본점으로 선택했어요');
+      showToast(b.orderable === false ? '다산점 미리보기 (2027년 5월 오픈 목표 · 주문 준비 중)' : '강동 본점으로 선택했어요');
     }
   }
 
@@ -1978,10 +2212,12 @@ button{cursor:pointer}
     if (stripTitle) stripTitle.innerHTML = `${esc(b.fullName)} <span class="${esc(b.statusCls)}">${esc(b.statusText)}</span>`;
     const stripSub = $('#strip-sub');
     if (stripSub) stripSub.textContent = b.id === 'dasan'
-      ? `${b.addr} · ${b.note}`
+      ? `${b.addr} · ${b.hours}`
       : `${b.hours} · ${b.addr}`;
     const firstHeroSub = $('.hero-slide:first-child .hero-cap p');
     if (firstHeroSub) firstHeroSub.textContent = `새벽시장 제철 생과일 · ${b.name}`;
+    const banner = $('#dasan-banner');
+    if (banner) banner.hidden = b.orderable !== false;
   }
 
   // ---------- Views ----------
@@ -2064,15 +2300,18 @@ button{cursor:pointer}
     const badgeHtml = m.badge
       ? `<div class="m-tags"><span class="m-tag ${esc(m.badgeType)}">${esc(m.badge)}</span></div>`
       : '';
+    const blocked = !branchOrderable();
     const ctrlHtml = m.soldout
       ? `<button type="button" class="add-btn" disabled>시즌 종료</button>`
-      : (q > 0
-        ? `<div class="stepper" role="group" aria-label="${esc(m.name)} 수량">
-             <button type="button" data-step-item="${esc(m.id)}" data-delta="-1" aria-label="수량 줄이기">−</button>
-             <span>${q}</span>
-             <button type="button" data-step-item="${esc(m.id)}" data-delta="1" aria-label="수량 늘리기">+</button>
-           </div>`
-        : `<button type="button" class="add-btn" data-add="${esc(m.id)}">+ 담기</button>`);
+      : (blocked
+        ? `<button type="button" class="add-btn" disabled>주문 준비 중</button>`
+        : (q > 0
+          ? `<div class="stepper" role="group" aria-label="${esc(m.name)} 수량">
+               <button type="button" data-step-item="${esc(m.id)}" data-delta="-1" aria-label="수량 줄이기">−</button>
+               <span>${q}</span>
+               <button type="button" data-step-item="${esc(m.id)}" data-delta="1" aria-label="수량 늘리기">+</button>
+             </div>`
+          : `<button type="button" class="add-btn" data-add="${esc(m.id)}">+ 담기</button>`));
     return `
       <article class="menu-row ${m.soldout ? 'soldout' : ''}">
         <div class="m-info" data-detail="${esc(m.id)}" role="button" tabindex="0">
@@ -2176,18 +2415,22 @@ button{cursor:pointer}
         <div class="d-meta-row"><span>부가세</span><strong>과세 (가격 포함)</strong></div>
       </div>
     `;
+    const blocked = !branchOrderable();
     const foot = m.soldout
       ? `<button type="button" class="btn-primary" disabled>시즌 종료로 주문할 수 없어요</button>`
-      : `<div class="d-cta-row">
-           <div class="stepper light">
-             <button type="button" id="d-minus" aria-label="수량 줄이기">−</button>
-             <span id="d-qty">${dQty}</span>
-             <button type="button" id="d-plus" aria-label="수량 늘리기">+</button>
-           </div>
-           <button type="button" class="btn-primary accent" id="d-add">${won(m.price * dQty)} 담기</button>
-         </div>`;
+      : (blocked
+        ? `<button type="button" class="btn-primary" disabled>주문 준비 중 · 강동 본점만 주문 가능</button>
+           <button type="button" class="btn-secondary" data-goto-gangdong>강동 본점으로 바꾸기</button>`
+        : `<div class="d-cta-row">
+             <div class="stepper light">
+               <button type="button" id="d-minus" aria-label="수량 줄이기">−</button>
+               <span id="d-qty">${dQty}</span>
+               <button type="button" id="d-plus" aria-label="수량 늘리기">+</button>
+             </div>
+             <button type="button" class="btn-primary accent" id="d-add">${won(m.price * dQty)} 담기</button>
+           </div>`);
     openSheet('메뉴 상세', body, foot);
-    if (!m.soldout) {
+    if (!m.soldout && !blocked) {
       const syncBtn = () => {
         $('#d-qty').textContent = String(dQty);
         $('#d-add').textContent = `${won(m.price * dQty)} 담기`;
@@ -2204,22 +2447,26 @@ button{cursor:pointer}
 
   function openStoreSheet() {
     const cur = state.branchId;
+    const inFlow = state.flowStep >= 1 && state.flowStep <= 3;
     openSheet('주문 지점 선택', `
-      <p class="small muted">주문할 지점을 체크해 주세요. 지점별 영업 상태와 배달 권역이 분리됩니다.</p>
+      <p class="small muted">${inFlow ? '주문할 지점을 선택해 주세요. 주문은 지금 강동 본점에서만 받을 수 있어요.' : '주문할 지점을 선택해 주세요. 지점별 영업 상태와 배달 권역이 분리됩니다.'}</p>
       <div style="display:flex;flex-direction:column;gap:10px" id="sheet-branch-list">
-        ${BRANCHES.map((b) => `
-          <button type="button" class="branch-card ${b.id === cur ? 'on' : ''}" data-sheet-branch="${esc(b.id)}" style="width:100%;padding:13px 14px">
+        ${BRANCHES.map((b) => {
+          const blocked = inFlow && b.orderable === false;
+          return `
+          <button type="button" class="branch-card ${b.id === cur ? 'on' : ''}" data-sheet-branch="${esc(b.id)}" style="width:100%;padding:13px 14px" ${blocked ? 'disabled' : ''}>
             <span class="branch-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
             <span class="branch-meta" style="gap:3px;flex:1">
-              <strong style="display:flex;align-items:center;gap:6px;font-size:14.5px">${esc(b.fullName)} <span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></strong>
+              <strong style="display:flex;align-items:center;gap:6px;font-size:14.5px;flex-wrap:wrap">${esc(b.fullName)} <span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></strong>
               <span style="font-size:12px">${esc(b.addr)}</span>
-              <span style="font-size:11.5px">${esc(b.hours)}</span>
+              <span style="font-size:11.5px">${esc(blocked ? '오픈 준비 중 · 주문은 강동 본점에서' : b.hours)}</span>
             </span>
           </button>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
       <div class="box soft">
-        <p class="tiny muted" style="line-height:1.5">※ 강동 본점·다산점은 <strong>동일 사업자(지점 추가)</strong> 기준 포트원 V2 서브 MID로 정산 분리 예정입니다. 다산점은 2027년 5월 오픈 목표(현재 시연 체험용).</p>
+        <p class="tiny muted" style="line-height:1.5">※ 강동 본점·다산점은 <strong>동일 사업자(지점 추가)</strong> 기준 포트원 V2 서브 MID로 정산 분리 예정입니다. 다산점은 2027년 5월 오픈 목표 · 주문 준비 중으로, 지금은 강동 본점에서만 주문할 수 있어요.</p>
       </div>
     `);
     $$('[data-sheet-branch]').forEach((btn) => {
@@ -2228,6 +2475,98 @@ button{cursor:pointer}
         closeSheet();
       });
     });
+  }
+
+  // ---------- v6: Channel add sheet (after login, once per session) ----------
+  function openChannelAddSheet() {
+    openSheet('과일 소식 받기 · 채널 추가', `
+      <div class="ch-card">
+        <span class="ch-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
+        <span class="ch-meta">
+          <strong>과일양품 카카오톡 채널</strong>
+          <span>신메뉴 · 시즌 소식 · 이벤트를 받아볼 수 있어요</span>
+        </span>
+        <span class="m-tag">선택</span>
+      </div>
+      <p class="small" style="color:var(--text2);line-height:1.55">카카오톡 채널을 추가하시면 과일양품의 새 소식을 먼저 받아보실 수 있어요. 원하지 않으시면 건너뛰어도 됩니다.</p>
+      <div class="ch-note">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>
+        <span>채널을 추가하지 않아도 주문·배달 정보성 알림톡은 받을 수 있습니다.</span>
+      </div>
+      <p class="tiny faint" style="line-height:1.45">※ 시연 화면 · 버튼을 누르면 카카오톡 채널 페이지(pf.kakao.com/_kMZSn)가 새 창에서 열립니다.</p>
+    `, `
+      <a class="btn-primary accent" id="ch-add-link" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener">카카오톡 채널 추가하기</a>
+      <button type="button" class="btn-secondary" id="ch-skip-btn">건너뛰기</button>
+    `);
+    $('#ch-skip-btn').addEventListener('click', () => { closeSheet(); showToast('채널 추가를 건너뛰었어요'); });
+    $('#ch-add-link').addEventListener('click', () => { showToast('카카오톡 채널 페이지로 이동합니다 (시연)'); });
+  }
+  function maybeOpenChannelAddSheet() {
+    let shown = false;
+    try { shown = sessionStorage.getItem('gyp_ch_add_shown') === '1'; } catch (e) {}
+    if (shown) return false;
+    try { sessionStorage.setItem('gyp_ch_add_shown', '1'); } catch (e) {}
+    openChannelAddSheet();
+    return true;
+  }
+
+  // ---------- v6: Kakao inquiry branch-routing sheet (single unified channel) ----------
+  function openKakaoInquirySheet() {
+    let sel = state.branchId === 'dasan' ? 'dasan' : 'gangdong';
+    const opts = [
+      { id: 'gangdong', label: '강동 본점 문의하기', sub: '영업 중 · 매일 12:00 ~ 01:00' },
+      { id: 'dasan', label: '다산점 문의하기', sub: '2027.05 오픈 목표 · 주문 준비 중' }
+    ];
+    openSheet('카카오톡 문의', `
+      <p class="small muted">문의할 지점을 선택해 주세요. 카카오톡 1:1 채팅으로 연결됩니다.</p>
+      <div style="display:flex;flex-direction:column;gap:8px" id="kq-list">
+        ${opts.map((o) => `
+          <button type="button" class="kq-card ${o.id === sel ? 'on' : ''}" data-inq-branch="${o.id}" aria-pressed="${o.id === sel ? 'true' : 'false'}">
+            <span class="kq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
+            <span class="kq-meta">
+              <strong>${esc(o.label)}</strong>
+              <span>${esc(o.sub)}</span>
+            </span>
+            <span class="kq-radio" aria-hidden="true"></span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="kq-note">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="${KAKAO_ICO_PATH}"/></svg>
+        <span>카카오톡 1:1 채팅으로 연결됩니다. 주문 문의 시 주문번호를 알려주세요.</span>
+      </div>
+    `, `
+      <a class="btn-primary accent" id="kq-open-link" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener" style="flex:none;text-decoration:none">강동 본점 · 카카오톡 문의 열기</a>
+      <p class="tiny faint" style="text-align:center;line-height:1.45">과일양품 카카오톡 통합 채널 · pf.kakao.com/_kMZSn</p>
+    `);
+    const link = $('#kq-open-link');
+    const sync = () => {
+      const o = opts.find((x) => x.id === sel) || opts[0];
+      link.textContent = `${o.id === 'dasan' ? '다산점' : '강동 본점'} · 카카오톡 문의 열기`;
+      $$('[data-inq-branch]').forEach((b) => {
+        const on = b.dataset.inqBranch === sel;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    sync();
+    $$('[data-inq-branch]').forEach((b) => b.addEventListener('click', () => { sel = b.dataset.inqBranch; sync(); }));
+    link.addEventListener('click', () => showToast(`${sel === 'dasan' ? '다산점' : '강동 본점'} 카카오톡 문의 페이지로 이동합니다 (시연)`));
+  }
+
+  // ---------- v6: Dasan order-block sheet ----------
+  function openDasanBlockSheet() {
+    openSheet('다산점 주문 준비 중', `
+      <div class="box soft" style="gap:8px">
+        <div class="box-head"><strong>2027년 5월 오픈 목표 · 주문 준비 중</strong><span class="branch-tag-pre">준비 중</span></div>
+        <p class="small" style="color:var(--text2);line-height:1.55">${esc(DASAN_BLOCK_MSG)}</p>
+      </div>
+      <p class="tiny faint" style="line-height:1.45">다산점의 지점 정보와 메뉴는 미리 둘러볼 수 있지만, 담기·결제·주문 접수는 지금은 강동 본점에서만 가능합니다.</p>
+    `, `
+      <button type="button" class="btn-primary accent" data-goto-gangdong>강동 본점으로 바꾸기</button>
+      <button type="button" class="btn-secondary" id="dasan-block-close">다산점 정보만 둘러보기</button>
+    `);
+    $('#dasan-block-close').addEventListener('click', closeSheet);
   }
 
   function openSessionSheet() {
@@ -2241,12 +2580,17 @@ button{cursor:pointer}
         <p class="small muted">회원가입 없이 SNS 계정으로 인증된 단기 세션입니다.<br>회원 프로필·비밀번호는 자체 DB에 저장하지 않습니다.</p>
       </div>
       ${state.lastOrder ? `<button type="button" class="btn-secondary" id="sess-order-btn">최근 주문 상태 보기 (${esc(state.lastOrder.orderNo)})</button>` : ''}
+      <button type="button" class="btn-secondary" id="sess-kakao-btn" style="display:flex;align-items:center;justify-content:center;gap:8px">
+        <span class="kq-ico" style="width:24px;height:24px;border-radius:7px" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
+        고객지원 · 카카오톡 문의
+      </button>
       <button type="button" class="btn-secondary" id="sess-logout-btn">로그아웃 (세션 종료)</button>
       <button type="button" class="btn-secondary" id="sess-unlink-btn" style="border-color:rgb(239 98 83 / .45);color:var(--accent-text)">SNS 연동 해제 (계정 삭제 · 앱스토어 필수)</button>
       <p class="tiny faint" style="line-height:1.45">※ 실제 출시 시 연동 해제(탈퇴)는 재인증 후 각 SNS(카카오·네이버·Apple·Google) revoke API를 호출하며, 법정 거래기록(5년/3년)만 분리 보관합니다.</p>
     `);
     const ordBtn = $('#sess-order-btn');
     if (ordBtn) ordBtn.addEventListener('click', () => { closeSheet(); openFlow(4); });
+    $('#sess-kakao-btn').addEventListener('click', openKakaoInquirySheet);
     $('#sess-logout-btn').addEventListener('click', () => {
       state.provider = '';
       lsDel('gyp_auth_provider');
@@ -2266,6 +2610,7 @@ button{cursor:pointer}
 
   // ---------- 4-Step Checkout Flow ----------
   function openFlow(step) {
+    if (step >= 1 && step <= 3 && !branchOrderable()) { openDasanBlockSheet(); return; }
     state.flowStep = step;
     state.addrErr = '';
     $('#view-flow').hidden = false;
@@ -2400,7 +2745,7 @@ button{cursor:pointer}
       <div class="box">
         <div class="box-head"><strong>주문 지점 체크 (필수)</strong><span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></div>
         <div class="branch-grid" id="addr-branch-grid"></div>
-        <p class="tiny muted">${b.id === 'dasan' ? '다산점은 2027년 5월 오픈 예정입니다. 현재는 주문 흐름 시연용으로만 선택할 수 있어요.' : esc(b.addr)}</p>
+        <p class="tiny muted">${esc(b.addr)} · 다산점은 <strong>오픈 준비 중</strong>이라 주문 지점으로 선택할 수 없어요.</p>
       </div>
 
       <div class="box soft">
@@ -2461,7 +2806,7 @@ button{cursor:pointer}
       $$('[data-memo]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.memo === b.dataset.memo ? 'true' : 'false'));
     }));
 
-    renderBranchCards($('#addr-branch-grid'), state.branchId, 'data-addr-branch');
+    renderBranchCards($('#addr-branch-grid'), state.branchId, 'data-addr-branch', { disableNonOrderable: true });
     $$('[data-addr-branch]').forEach((btn) => btn.addEventListener('click', () => {
       setBranch(btn.dataset.addrBranch, true);
     }));
@@ -2557,6 +2902,7 @@ button{cursor:pointer}
           <span>[필수] 주문 내용을 확인했으며, 제조 시작 후 단순 변심 취소는 제한될 수 있음에 동의합니다. (하자·오배송 제외)</span>
         </label>
       </div>
+      <p class="tiny faint" style="text-align:center;line-height:1.45">※ 탈퇴·연동 해제 안내: 앱 내 [로그인 세션]에서 즉시 해제할 수 있고, 웹 삭제 요청 경로는 출시 시 함께 안내할 예정입니다. (법정 거래기록만 분리 보관)</p>
     `;
 
     $('#flow-foot-in').innerHTML = `
@@ -2584,6 +2930,7 @@ button{cursor:pointer}
 
   // STEP 4: 결제 승인 → 완료 영수증
   function runDemoPayment() {
+    if (!branchOrderable()) { openDasanBlockSheet(); return; }
     const entries = cartEntries();
     if (!entries.length) return;
     const sub = cartSubtotal();
@@ -2675,6 +3022,21 @@ button{cursor:pointer}
           : `<button type="button" class="btn-secondary" id="t-next">다음 단계 시연 (${esc(ORDER_STEPS[Math.min(idx + 1, ORDER_STEPS.length - 1)])})</button>`}
       </div>
 
+      <button type="button" class="kq-btn" id="step4-kakao-inq">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" stroke="none" d="${KAKAO_ICO_PATH}"/></svg>
+        카카오톡 문의
+      </button>
+
+      <div class="box alk-box">
+        <div class="box-head"><strong>알림톡 안내 미리보기</strong><span class="m-tag hot">정보성 전용</span></div>
+        <div class="alk-msg">
+          <div class="alk-top"><span class="alk-badge">카카오 알림톡</span><span class="tiny faint">미리보기</span></div>
+          <p class="alk-txt">[과일양품] ${esc(o.branchName || '강동 본점')}에서 주문을 접수했습니다.<br>주문번호: ${esc(o.orderNo)}</p>
+          <button type="button" class="alk-view-btn" id="alk-view-btn">주문 상태 보기</button>
+        </div>
+        <p class="tiny faint" style="line-height:1.45">실제 서비스에서는 승인된 정보성 알림톡만 발송됩니다(쿠폰·홍보 광고는 별도 채널 메시지로 분리).</p>
+      </div>
+
       <div class="box">
         <div class="box-head"><strong>결제 내역</strong></div>
         ${o.branchFullName ? `<div class="kv-row"><span>주문 지점</span><strong>${esc(o.branchFullName)}</strong></div>` : ''}
@@ -2695,6 +3057,8 @@ button{cursor:pointer}
           <div class="sum-row total"><span>결제 금액</span><strong>${won(o.total)}</strong></div>
         </div>
       </div>
+
+      <p class="tiny faint" style="text-align:center;line-height:1.45">※ 탈퇴·연동 해제 안내: 앱 내 [로그인 세션]에서 SNS 연동 해제가 가능하며, 웹 삭제 요청 경로는 출시 시 함께 안내할 예정입니다. 법정 거래기록만 분리 보관합니다.</p>
     `;
 
     $('#flow-foot-in').innerHTML = `
@@ -2717,10 +3081,20 @@ button{cursor:pointer}
       });
     }
     $('#d-home').addEventListener('click', closeFlow);
+    const step4Kakao = $('#step4-kakao-inq');
+    if (step4Kakao) step4Kakao.addEventListener('click', openKakaoInquirySheet);
+    const alkBtn = $('#alk-view-btn');
+    if (alkBtn) alkBtn.addEventListener('click', () => showToast('알림톡 [주문 상태 보기] 버튼 시연 · 지금 주문 상세 화면입니다'));
   }
 
   // ---------- Event Wiring ----------
   document.addEventListener('click', (e) => {
+    const gdBtn = e.target.closest('[data-goto-gangdong]');
+    if (gdBtn) {
+      closeSheet();
+      setBranch('gangdong', true);
+      return;
+    }
     const bBtn = e.target.closest('[data-branch]');
     if (bBtn) setBranch(bBtn.dataset.branch, true);
   });
@@ -2731,12 +3105,15 @@ button{cursor:pointer}
       state.provider = prov;
       lsSet('gyp_auth_provider', prov);
       syncRootView();
-      showToast(`${PROVIDERS[prov].label} 계정으로 시작했어요 (회원 DB 미저장)`);
+      if (!maybeOpenChannelAddSheet()) {
+        showToast(`${PROVIDERS[prov].label} 계정으로 시작했어요 (회원 DB 미저장)`);
+      }
     });
   });
 
   $('#btn-home').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   $('#btn-store').addEventListener('click', openStoreSheet);
+  $('#btn-kakao-inq').addEventListener('click', openKakaoInquirySheet);
   $('#btn-session').addEventListener('click', openSessionSheet);
   $('#btn-cart-top').addEventListener('click', () => openFlow(1));
   $('#float-cart').addEventListener('click', () => openFlow(1));
