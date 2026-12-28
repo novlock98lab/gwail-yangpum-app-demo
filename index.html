@@ -1,0 +1,2793 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+<title>과일양품 단독 주문</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#FFFFFF;
+  --card:#FFFFFF;
+  --soft:#F4F4F4;
+  --soft2:#FAFAFA;
+  --line:#EBEBEB;
+  --line2:#DEDEDE;
+  --text:#111111;
+  --text2:#2B2B2B;
+  --muted:#5C5C5C;
+  --faint:#6F6F6F;
+  --key:#111111;
+  --on-key:#FFFFFF;
+  --accent:#EF6253;
+  --accent-press:#D95142;
+  --accent-soft:#FFF1EF;
+  --accent-text:#C93B2C;
+  --green:#1C7A4C;
+  --green-soft:#EAF6EF;
+  --amber:#8A5300;
+  --amber-soft:#FFF5E3;
+  --shadow:0 12px 32px rgb(0 0 0 / .16);
+  --shadow-sm:0 4px 14px rgb(0 0 0 / .10);
+  --maxw:960px;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F0F0F;
+    --card:#171717;
+    --soft:#202020;
+    --soft2:#141414;
+    --line:#272727;
+    --line2:#333333;
+    --text:#F4F4F4;
+    --text2:#E2E2E2;
+    --muted:#B5B5B5;
+    --faint:#949494;
+    --key:#F4F4F4;
+    --on-key:#111111;
+    --accent:#FF6D5E;
+    --accent-press:#E95A4B;
+    --accent-soft:#381E1B;
+    --accent-text:#FF9A90;
+    --green:#6AD69E;
+    --green-soft:#142E21;
+    --amber:#F3BE68;
+    --amber-soft:#30230D;
+    --shadow:0 12px 32px rgb(0 0 0 / .55);
+    --shadow-sm:0 4px 14px rgb(0 0 0 / .45);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Pretendard, 'Apple SD Gothic Neo', system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  font-size:14px;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+ul,li{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tiny{font-size:11.5px}
+.small{font-size:12.5px}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+.mono{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace}
+
+/* ---------- Screen 1: SNS-only Login ---------- */
+.login-view{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+}
+.login-in{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  padding:12px 20px calc(18px + var(--safe-b));
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.login-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:44px;
+}
+.brand-mark{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.brand-mark .b-en{
+  font-family:'Barlow Condensed', Pretendard, sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--accent-text);
+  line-height:1;
+}
+.brand-mark .b-ko{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:1.1;
+}
+.demo-tag{
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  border:1px solid var(--line2);
+  color:var(--muted);
+  background:var(--soft2);
+}
+.login-hero{
+  margin-top:10px;
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  background:#1A1A1A;
+  aspect-ratio:4/3;
+}
+.login-hero img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.login-hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, transparent 42%, rgb(0 0 0 / .68) 100%);
+}
+.login-hero-cap{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:14px;
+  z-index:1;
+  color:#FFFFFF;
+}
+.login-hero-cap strong{
+  display:block;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.25;
+}
+.login-hero-cap span{
+  display:block;
+  margin-top:3px;
+  font-size:12px;
+  color:rgb(255 255 255 / .86);
+}
+.login-copy{
+  margin-top:13px;
+}
+.login-copy h1{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:1.18;
+}
+.login-copy p{
+  margin-top:4px;
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.4;
+}
+.branch-pick-box{
+  margin-top:12px;
+}
+.branch-pick-lbl{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.branch-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.branch-card{
+  min-height:54px;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1.5px solid var(--line2);
+  background:var(--card);
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+  text-align:left;
+  transition:border-color .15s ease, background .15s ease;
+}
+.branch-card.on{
+  border-color:var(--text);
+  background:var(--soft2);
+}
+.branch-chk{
+  width:17px;
+  height:17px;
+  border-radius:5px;
+  border:1.5px solid var(--faint);
+  background:var(--card);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  margin-top:1px;
+  color:#FFFFFF;
+}
+.branch-card.on .branch-chk{
+  background:var(--text);
+  border-color:var(--text);
+  color:var(--on-key);
+}
+.branch-chk svg{width:11px;height:11px;stroke:currentColor;stroke-width:3;fill:none;opacity:0}
+.branch-card.on .branch-chk svg{opacity:1}
+.branch-meta{min-width:0;display:flex;flex-direction:column;gap:1px}
+.branch-meta strong{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.branch-meta span{font-size:10.5px;color:var(--muted);line-height:1.25}
+.branch-card.on .branch-meta span{color:var(--text2);font-weight:600}
+.sns-divider{
+  margin-top:13px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.sns-divider::before,
+.sns-divider::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+.sns-list{
+  margin-top:8px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.sns-btn{
+  width:100%;
+  min-height:44px;
+  border-radius:10px;
+  border:1px solid transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  position:relative;
+  transition:transform .12s ease, opacity .15s ease;
+}
+.sns-btn:active{transform:scale(.985);opacity:.92}
+.sns-btn svg{width:19px;height:19px;flex:none}
+.sns-kakao{background:#FEE500;color:#191919}
+.sns-naver{background:#03C75A;color:#FFFFFF}
+.sns-apple{background:#111111;color:#FFFFFF;border-color:#2F2F2F}
+@media (prefers-color-scheme: dark){
+  .sns-apple{background:#F4F4F4;color:#111111;border-color:#F4F4F4}
+}
+.sns-google{background:#FFFFFF;color:#1F1F1F;border-color:#DADCE0}
+.privacy-box{
+  margin-top:11px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+}
+.privacy-box .ico{width:17px;height:17px;color:var(--text);margin-top:1px}
+.privacy-box strong{display:block;font-size:12px;font-weight:800}
+.privacy-box span{display:block;margin-top:2px;font-size:11px;color:var(--muted);line-height:1.35}
+.login-foot{
+  margin-top:auto;
+  padding-top:10px;
+  text-align:center;
+  font-size:11px;
+  color:var(--faint);
+}
+
+/* ---------- Screen 2: Main Catalog ---------- */
+.hdr{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{
+  max-width:var(--maxw);
+  margin:0 auto;
+  height:56px;
+  padding:0 12px 0 16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.hdr-brand{
+  border:0;
+  background:transparent;
+  padding:0;
+  min-height:44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:left;
+  white-space:nowrap;
+}
+.hdr-brand .sub{
+  font-size:9.5px;
+  font-weight:800;
+  color:var(--accent-text);
+  letter-spacing:.08em;
+  line-height:1.1;
+}
+.hdr-brand .name{
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:1.1;
+}
+.store-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  min-height:44px;
+  padding:0 8px;
+  border:0;
+  background:transparent;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--text2);
+  white-space:nowrap;
+}
+.store-pill::before{
+  content:'';
+  width:1px;
+  height:14px;
+  background:var(--line2);
+  margin-right:8px;
+}
+.store-pill .ico{width:15px;height:15px;color:var(--muted)}
+.sp{flex:1}
+.sess-btn{
+  min-height:44px;
+  padding:0 10px;
+  border:0;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.sess-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex:none;
+}
+.cart-icon-btn{
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  flex:none;
+}
+.cart-icon-btn:active{background:var(--soft)}
+.badge-cnt{
+  position:absolute;
+  top:5px;
+  right:4px;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#FFFFFF;
+  font-size:10px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+}
+
+/* Hero Carousel (Coupang Eats / Baemin top photos + KREAM look) */
+.main-wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding-bottom:calc(108px + var(--safe-b));
+}
+.hero-sec{
+  position:relative;
+  background:#1A1A1A;
+  overflow:hidden;
+}
+.hero-track{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-slide{
+  flex:0 0 100%;
+  scroll-snap-align:start;
+  position:relative;
+  aspect-ratio:16/10;
+  max-height:420px;
+  background:#1C1C1C;
+  overflow:hidden;
+}
+.hero-slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.hero-slide::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgb(0 0 0 / .04) 0%, transparent 28%, rgb(0 0 0 / .48) 58%, rgb(0 0 0 / .86) 100%);
+}
+.hero-cap{
+  position:absolute;
+  left:18px;
+  right:72px;
+  bottom:15px;
+  z-index:2;
+  color:#FFFFFF;
+  text-shadow:0 1px 6px rgb(0 0 0 / .35);
+}
+.hero-cap .kicker{
+  font-family:'Barlow Condensed', Pretendard, sans-serif;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:rgb(255 255 255 / .9);
+}
+.hero-cap h2{
+  margin-top:2px;
+  font-size:19.5px;
+  font-weight:900;
+  letter-spacing:-.035em;
+  line-height:1.22;
+  white-space:pre-line;
+}
+.hero-cap p{
+  margin-top:3px;
+  font-size:12.5px;
+  color:rgb(255 255 255 / .85);
+}
+.hero-cnt{
+  position:absolute;
+  right:14px;
+  bottom:16px;
+  z-index:3;
+  background:rgb(0 0 0 / .58);
+  color:#FFFFFF;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  letter-spacing:.04em;
+}
+.hero-nav{
+  display:none;
+}
+@media (min-width:720px){
+  .hero-sec{margin:16px 16px 0;border-radius:14px}
+  .hero-cap h2{font-size:26px}
+  .hero-nav{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+    width:44px;
+    height:44px;
+    border-radius:999px;
+    border:0;
+    background:rgb(0 0 0 / .46);
+    color:#FFFFFF;
+  }
+  .hero-nav.prev{left:12px}
+  .hero-nav.next{right:12px}
+  .hero-nav:hover{background:rgb(0 0 0 / .7)}
+}
+.hero-dots{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  padding:10px 0 6px;
+}
+.hero-dots button{
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  border:0;
+  padding:0;
+  background:var(--line2);
+  transition:width .18s ease, background .18s ease;
+}
+.hero-dots button[aria-selected="true"]{
+  width:20px;
+  background:var(--text);
+}
+
+/* Store quick info & inline branch check */
+.store-strip{
+  margin:4px 16px 0;
+  padding:12px 14px;
+  border-radius:12px;
+  background:var(--soft);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.store-strip-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 12px;
+}
+.store-strip-main{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.store-strip-main strong{
+  font-size:14.5px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.store-strip-main span{
+  font-size:12px;
+  color:var(--muted);
+}
+.branch-tag-pre{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:4px;
+  background:var(--amber-soft);
+  color:var(--amber);
+}
+.branch-tag-live{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:4px;
+  background:var(--green-soft);
+  color:var(--green);
+}
+.store-strip-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.branch-inline{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.branch-inline .branch-card{
+  min-height:48px;
+  padding:8px 10px;
+}
+.pill-info{
+  font-size:11.5px;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:6px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--text2);
+  white-space:nowrap;
+}
+
+/* Category underline tabs (KREAM) */
+.tabs{
+  position:sticky;
+  top:56px;
+  z-index:20;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  margin-top:10px;
+  display:flex;
+  gap:20px;
+  padding:0 16px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:none;
+  min-height:46px;
+  border:0;
+  background:transparent;
+  padding:0 2px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--faint);
+  position:relative;
+  white-space:nowrap;
+  letter-spacing:-.01em;
+}
+.tabs button[aria-selected="true"]{
+  color:var(--text);
+  font-weight:800;
+}
+.tabs button[aria-selected="true"]::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:2px;
+  background:var(--text);
+}
+
+/* Active order banner if user just ordered */
+.active-order-bar{
+  margin:14px 16px 0;
+  padding:12px 14px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  border:1px solid rgb(239 98 83 / .24);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:calc(100% - 32px);
+  text-align:left;
+}
+.active-order-bar strong{display:block;font-size:13.5px;font-weight:800;color:var(--accent-text)}
+.active-order-bar span{display:block;font-size:12px;color:var(--text2);margin-top:1px}
+.active-order-bar .go{font-size:12px;font-weight:800;color:var(--accent-text);white-space:nowrap}
+
+/* Menu section */
+.menu-sec{
+  padding:16px 16px 0;
+}
+.menu-sec-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.menu-sec-head h3{
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.menu-sec-head span{
+  font-size:12px;
+  color:var(--faint);
+}
+.menu-group-lbl{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  padding:16px 2px 8px;
+  margin-top:4px;
+  border-bottom:1.5px solid var(--ink);
+}
+.menu-group-lbl:first-child{padding-top:4px;margin-top:0}
+.menu-group-lbl strong{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.menu-group-lbl span{font-size:12px;color:var(--faint);font-weight:600}
+.menu-list{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+}
+@media (min-width:760px){
+  .menu-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+}
+.menu-row{
+  display:flex;
+  align-items:stretch;
+  gap:14px;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+  min-width:0;
+}
+@media (min-width:760px){
+  .menu-row{
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--card);
+  }
+}
+.menu-row.soldout{opacity:.66}
+.m-info{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+}
+.m-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-bottom:4px;
+}
+.m-tag{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:4px;
+  background:var(--soft);
+  color:var(--text2);
+  letter-spacing:-.01em;
+}
+.m-tag.hot{background:var(--accent-soft);color:var(--accent-text)}
+.m-tag.end{background:var(--line);color:var(--muted)}
+.m-name{
+  font-size:15.5px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  line-height:1.3;
+  color:var(--text);
+}
+.m-desc{
+  margin-top:5px;
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.45;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.m-price{
+  margin-top:auto;
+  padding-top:10px;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:-.02em;
+  color:var(--text);
+}
+.m-price .won{font-size:13px;font-weight:700;margin-left:1px}
+.m-note{font-size:11px;color:var(--faint);margin-top:2px}
+.m-side{
+  flex:none;
+  width:116px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.m-thumb{
+  width:116px;
+  height:116px;
+  border-radius:10px;
+  overflow:hidden;
+  background:#1D1D1D;
+  cursor:pointer;
+  border:1px solid var(--line);
+}
+.m-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.add-btn{
+  width:100%;
+  min-height:44px;
+  border-radius:8px;
+  border:1px solid var(--line2);
+  background:var(--card);
+  color:var(--text);
+  font-size:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  transition:transform .12s ease, background .15s ease;
+}
+.add-btn:active{transform:scale(.96);background:var(--soft)}
+.add-btn[disabled]{
+  background:var(--soft);
+  color:var(--faint);
+  border-color:var(--line);
+  cursor:not-allowed;
+}
+.stepper{
+  width:100%;
+  min-height:44px;
+  border-radius:8px;
+  background:var(--key);
+  color:var(--on-key);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.stepper button{
+  width:38px;
+  height:44px;
+  border:0;
+  background:transparent;
+  color:var(--on-key);
+  font-size:18px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.stepper button:active{opacity:.75}
+.stepper span{
+  font-size:13.5px;
+  font-weight:800;
+  min-width:24px;
+  text-align:center;
+}
+.stepper.light{
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--line2);
+}
+.stepper.light button{color:var(--text)}
+
+.main-foot{
+  padding:22px 16px 8px;
+  font-size:11.5px;
+  color:var(--faint);
+  line-height:1.6;
+  text-align:center;
+}
+
+/* Floating cart bar */
+.float-cart{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(14px + var(--safe-b));
+  z-index:35;
+  width:calc(100% - 28px);
+  max-width:520px;
+  min-height:54px;
+  border:0;
+  border-radius:12px;
+  padding:0;
+  display:flex;
+  align-items:stretch;
+  overflow:hidden;
+  background:var(--key);
+  color:var(--on-key);
+  box-shadow:var(--shadow);
+}
+.float-cart:active{transform:translateX(-50%) scale(.985)}
+.fc-left{
+  flex:1;
+  padding:0 14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13.5px;
+  font-weight:700;
+}
+.fc-cnt{
+  min-width:22px;
+  height:22px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#FFFFFF;
+  font-size:11.5px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.fc-right{
+  flex:none;
+  padding:0 18px;
+  background:var(--accent);
+  color:#FFFFFF;
+  font-size:14px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  white-space:nowrap;
+}
+
+/* ---------- Overlay / Bottom Sheet ---------- */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.scrim{
+  position:absolute;
+  inset:0;
+  background:rgb(0 0 0 / .52);
+}
+.sheet{
+  position:relative;
+  background:var(--card);
+  border-radius:18px 18px 0 0;
+  width:100%;
+  max-width:560px;
+  margin:0 auto;
+  max-height:92vh;
+  max-height:92dvh;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow);
+  animation:sheetIn .18s ease-out;
+}
+@keyframes sheetIn{from{transform:translateY(20px);opacity:.65}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.sheet{animation:none}}
+.sheet-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 12px 10px 18px;
+  border-bottom:1px solid var(--line);
+}
+.sheet-head h2{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.close-btn{
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.close-btn:active{background:var(--soft)}
+.sheet-body{
+  overflow-y:auto;
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  -webkit-overflow-scrolling:touch;
+}
+.sheet-body > *{flex-shrink:0}
+.sheet-foot{
+  padding:12px 18px calc(14px + var(--safe-b));
+  border-top:1px solid var(--line);
+  background:var(--card);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.d-img{
+  width:100%;
+  aspect-ratio:4/3;
+  max-height:280px;
+  object-fit:cover;
+  border-radius:12px;
+  background:#1D1D1D;
+  display:block;
+}
+.d-title{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.d-price{font-size:22px;font-weight:900;letter-spacing:-.02em;margin-top:4px}
+.d-desc{font-size:13.5px;color:var(--text2);line-height:1.55}
+.d-meta{
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+.d-meta-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 12px;
+  font-size:12.5px;
+}
+.d-meta-row + .d-meta-row{border-top:1px solid var(--line)}
+.d-meta-row span{color:var(--muted);flex:none}
+.d-meta-row strong{font-weight:700;text-align:right}
+.d-cta-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.d-cta-row .stepper{width:128px;flex:none;height:50px}
+.btn-primary{
+  flex:1;
+  min-height:50px;
+  border:0;
+  border-radius:10px;
+  background:var(--key);
+  color:var(--on-key);
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.btn-primary.accent{background:var(--accent);color:#FFFFFF}
+.btn-primary:active{opacity:.9;transform:scale(.99)}
+.btn-primary[disabled]{opacity:.4;cursor:not-allowed}
+.btn-secondary{
+  width:100%;
+  min-height:46px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+}
+.btn-secondary:active{background:var(--soft)}
+
+/* ---------- Fullscreen 4-Step Flow ---------- */
+.flow-view{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+}
+.flow-hdr{
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  flex:none;
+}
+.flow-hdr-in{
+  max-width:600px;
+  margin:0 auto;
+  height:54px;
+  padding:0 12px 0 6px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.flow-hdr h2{
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.icon-back{
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.icon-back:active{background:var(--soft)}
+.stepbar{
+  max-width:600px;
+  margin:0 auto;
+  padding:8px 16px 12px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+}
+.step-item{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.step-line{
+  height:3px;
+  border-radius:999px;
+  background:var(--line);
+}
+.step-item.done .step-line{background:var(--text)}
+.step-item.cur .step-line{background:var(--accent)}
+.step-lbl{
+  font-size:11px;
+  font-weight:600;
+  color:var(--faint);
+  white-space:nowrap;
+}
+.step-item.done .step-lbl{color:var(--text2);font-weight:700}
+.step-item.cur .step-lbl{color:var(--accent-text);font-weight:800}
+.flow-body{
+  flex:1;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.flow-body-in{
+  max-width:600px;
+  margin:0 auto;
+  padding:16px 16px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.flow-foot{
+  flex:none;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+}
+.flow-foot-in{
+  max-width:600px;
+  margin:0 auto;
+  padding:12px 16px calc(14px + var(--safe-b));
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.box{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.box.soft{
+  background:var(--soft);
+  border-color:var(--line);
+}
+.box-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.box-head strong{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.link-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  min-height:36px;
+  padding:0 6px;
+  text-decoration:underline;
+}
+.cart-line{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.cart-line + .cart-line{
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+.cart-thumb{
+  width:64px;
+  height:64px;
+  border-radius:8px;
+  object-fit:cover;
+  background:#1D1D1D;
+  flex:none;
+}
+.cart-meta{flex:1;min-width:0}
+.cart-meta strong{display:block;font-size:14px;font-weight:800;line-height:1.3}
+.cart-meta span{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-top:3px}
+.cart-ctrl{width:108px;flex:none}
+.sum-rows{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.sum-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  font-size:13.5px;
+  color:var(--muted);
+}
+.sum-row strong{color:var(--text);font-weight:700}
+.sum-row.total{
+  border-top:1px solid var(--line2);
+  padding-top:10px;
+  margin-top:3px;
+  color:var(--text);
+  font-weight:800;
+}
+.sum-row.total strong{
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:-.02em;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.chip{
+  min-height:38px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1px solid var(--line2);
+  background:var(--card);
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--text2);
+}
+.chip[aria-pressed="true"]{
+  background:var(--key);
+  border-color:var(--key);
+  color:var(--on-key);
+  font-weight:700;
+}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:12px;font-weight:700;color:var(--muted)}
+.fld input{
+  width:100%;
+  min-height:46px;
+  padding:0 12px;
+  border-radius:9px;
+  border:1px solid var(--line2);
+  background:var(--bg);
+  font-size:14px;
+  color:var(--text);
+}
+.fld input:focus{outline:none;border-color:var(--text);box-shadow:0 0 0 2px var(--soft)}
+.err-txt{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--accent-text);
+  background:var(--accent-soft);
+  padding:9px 12px;
+  border-radius:8px;
+}
+.pay-opt{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:50px;
+  padding:10px 12px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+  background:var(--card);
+  text-align:left;
+}
+.pay-opt.on{
+  border-color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--text);
+}
+.radio{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  border:1.5px solid var(--faint);
+  flex:none;
+}
+.pay-opt.on .radio{
+  border-color:var(--text);
+  background:var(--text);
+  box-shadow:inset 0 0 0 3px var(--card);
+}
+.pay-opt strong{display:block;font-size:13.5px;font-weight:800}
+.pay-opt span{display:block;font-size:11.5px;color:var(--faint)}
+.agree-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  min-height:44px;
+  padding:6px 2px;
+  cursor:pointer;
+}
+.agree-row input{
+  width:20px;
+  height:20px;
+  margin:1px 0 0;
+  accent-color:var(--text);
+  flex:none;
+}
+.agree-row span{
+  font-size:12.5px;
+  color:var(--text2);
+  line-height:1.45;
+}
+.kv-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13px;
+}
+.kv-row span{color:var(--muted);flex:none}
+.kv-row strong{font-weight:700;text-align:right;min-width:0}
+
+/* Processing & Done */
+.pg-wait{
+  padding:48px 18px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.spinner{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:3px solid var(--line);
+  border-top-color:var(--accent);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done-head{
+  text-align:center;
+  padding:12px 0 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.done-stamp{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--green-soft);
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.done-stamp .ico{width:26px;height:26px;stroke-width:2.6}
+.done-head h3{font-size:21px;font-weight:900;letter-spacing:-.035em}
+.done-head p{font-size:13px;color:var(--muted)}
+.track-steps{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+  margin-top:6px;
+}
+.t-step{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-align:center;
+}
+.t-bar{
+  width:100%;
+  height:4px;
+  border-radius:999px;
+  background:var(--line);
+}
+.t-step.done .t-bar{background:var(--text)}
+.t-step.cur .t-bar{background:var(--accent)}
+.t-step span{font-size:11px;color:var(--faint);font-weight:600;line-height:1.25}
+.t-step.done span,.t-step.cur span{color:var(--text);font-weight:800}
+.wiped-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--green);
+  background:var(--green-soft);
+  padding:7px 11px;
+  border-radius:8px;
+}
+
+/* Quick-add shelf */
+.q-add-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.q-add-row + .q-add-row{padding-top:8px;border-top:1px solid var(--line)}
+.q-add-info{min-width:0}
+.q-add-info strong{display:block;font-size:13px;font-weight:700}
+.q-add-info span{display:block;font-size:12px;color:var(--muted)}
+.q-add-btn{
+  min-height:38px;
+  padding:0 12px;
+  border-radius:8px;
+  border:1px solid var(--line2);
+  background:var(--card);
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(82px + var(--safe-b));
+  z-index:90;
+  background:#1A1A1A;
+  color:#FFFFFF;
+  font-size:13px;
+  font-weight:700;
+  padding:10px 16px;
+  border-radius:999px;
+  box-shadow:var(--shadow-sm);
+  white-space:nowrap;
+  max-width:calc(100% - 32px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+@media (prefers-color-scheme: dark){
+  .toast{background:#F4F4F4;color:#111111}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== SCREEN 1: SNS-ONLY LOGIN ==================== -->
+<section id="view-login" class="login-view" aria-label="SNS 로그인">
+  <div class="login-in">
+    <div class="login-top">
+      <div class="brand-mark">
+        <span class="b-en">SINCE 2003</span>
+        <span class="b-ko">과일양품</span>
+      </div>
+      <span class="demo-tag">프로토타입 시연</span>
+    </div>
+
+    <div class="login-hero">
+      <img src="img/hero.jpg" alt="과일양품 생과일빙수 대표 사진">
+      <div class="login-hero-cap">
+        <strong>1800ml 대용량 생과일빙수</strong>
+        <span>매일 새벽시장에서 직접 선별한 제철 생과일</span>
+      </div>
+    </div>
+
+    <div class="login-copy">
+      <h1>과일양품,<br>SNS로 시작하세요.</h1>
+      <p>회원가입 없이 이용 중인 SNS 계정으로 메뉴를 둘러보세요.</p>
+    </div>
+
+    <div class="sns-divider">SNS 계정으로 계속하기</div>
+
+    <div class="sns-list">
+      <button type="button" class="sns-btn sns-kakao" data-login="kakao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.32-9.5 7.42 0 2.66 1.8 4.99 4.5 6.3l-.95 3.53c-.08.3.26.54.52.36l4.18-2.78c.41.04.83.06 1.25.06 5.25 0 9.5-3.32 9.5-7.42S17.25 3.5 12 3.5z"/></svg>
+        카카오로 계속하기
+      </button>
+      <button type="button" class="sns-btn sns-naver" data-login="naver">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M15.4 12.6L8.3 3H3.5v18h5.1v-9.6l7.1 9.6h4.8V3h-5.1z"/></svg>
+        네이버로 계속하기
+      </button>
+      <button type="button" class="sns-btn sns-apple" data-login="apple">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.9 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.7 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+        Apple로 계속하기
+      </button>
+      <button type="button" class="sns-btn sns-google" data-login="google">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.6C4.6 19.7 8 22 12 22z"/><path fill="#FBBC05" d="M6.3 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8 2 4.6 4.3 3 7.5l3.3 2.6c.8-2.4 3.1-4.2 5.7-4.2z"/></svg>
+        Google로 계속하기
+      </button>
+    </div>
+
+    <div class="privacy-box">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>
+      <div>
+        <strong>별도 회원가입·회원 프로필 DB 미저장</strong>
+        <span>SNS 인증은 단기 세션으로만 쓰이며, 배달용 배송지·공동현관 비번은 완료 후 파기됩니다. 법정 거래기록만 별도 보관해요.</span>
+      </div>
+    </div>
+
+    <p class="login-foot">과일양품 단독 주문 앱 시연본 · 버튼을 누르면 바로 로그인 화면을 체험합니다.</p>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 2: MAIN CATALOG ==================== -->
+<section id="view-main" hidden aria-label="과일양품 주문 메인">
+  <header class="hdr">
+    <div class="hdr-in">
+      <button type="button" class="hdr-brand" id="btn-home">
+        <span class="sub">SINCE 2003</span>
+        <span class="name">과일양품</span>
+      </button>
+      <button type="button" class="store-pill" id="btn-store">
+        <span id="store-label">강동 본점</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="sp"></div>
+      <button type="button" class="sess-btn" id="btn-session" aria-label="로그인 세션 보기">
+        <span class="sess-dot" id="sess-dot"></span>
+        <span id="sess-label">카카오</span>
+      </button>
+      <button type="button" class="cart-icon-btn" id="btn-cart-top" aria-label="장바구니 열기">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 12H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-cnt" id="top-badge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Top Hero Photo Carousel (like Coupang Eats / Baemin) -->
+    <div class="hero-sec" aria-label="대표 사진">
+      <div class="hero-track" id="hero-track"></div>
+      <button type="button" class="hero-nav prev" id="hero-prev" aria-label="이전 사진">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="hero-nav next" id="hero-next" aria-label="다음 사진">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <span class="hero-cnt" id="hero-cnt">1 / 5</span>
+    </div>
+    <div class="hero-dots" id="hero-dots" role="tablist" aria-label="사진 순서"></div>
+
+    <!-- Store Info Strip + Branch Checkbox Selector -->
+    <div class="store-strip">
+      <div class="branch-inline" id="main-branch-grid" aria-label="주문 지점 체크"></div>
+      <div class="store-strip-top">
+        <div class="store-strip-main">
+          <strong id="strip-title">과일양품 강동 본점 <span class="branch-tag-live">영업 중</span></strong>
+          <span id="strip-sub">매일 12:00 ~ 01:00 · 서울 강동구 상암로67길 5 2층</span>
+        </div>
+        <div class="store-strip-badges">
+          <span class="pill-info">1800ml 대용량</span>
+          <span class="pill-info">보냉백 기본</span>
+          <span class="pill-info">배달팁 3,000원(예시)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Order Bar (after checkout) -->
+    <button type="button" class="active-order-bar" id="active-order-bar" hidden>
+      <div>
+        <strong id="aob-title">주문이 진행 중이에요</strong>
+        <span id="aob-sub">눌러서 주문 영수증과 배달 상태를 확인하세요</span>
+      </div>
+      <span class="go">상태 보기 →</span>
+    </button>
+
+    <!-- Category Underline Tabs -->
+    <div class="tabs" role="tablist" aria-label="메뉴 카테고리" id="cat-tabs">
+      <button type="button" role="tab" data-cat="all" aria-selected="true">전체</button>
+      <button type="button" role="tab" data-cat="fruit" aria-selected="false">생과일 빙수</button>
+      <button type="button" role="tab" data-cat="classic" aria-selected="false">스페셜 · 클래식</button>
+      <button type="button" role="tab" data-cat="side" aria-selected="false">사이드 · 토핑</button>
+    </div>
+
+    <!-- Menu List -->
+    <div class="menu-sec">
+      <div class="menu-sec-head">
+        <h3 id="menu-sec-title">전체 메뉴</h3>
+        <span id="menu-sec-cnt">31개</span>
+      </div>
+      <div class="menu-list" id="menu-list"></div>
+    </div>
+
+    <p class="main-foot">
+      프로토타입 시연 화면입니다 · 실제 주문 및 결제는 이뤄지지 않습니다.<br>
+      배달팁(3,000원 / 30,000원 이상 무료)은 시연용 예시이며, 메뉴 가격은 부가세 포함입니다.<br>
+      주문 순서: ① 담기 → ② 배송지 등록 → ③ 결제확인 → ④ 결제
+    </p>
+  </main>
+
+  <button type="button" class="float-cart" id="float-cart" hidden>
+    <span class="fc-left">
+      <span class="fc-cnt" id="fc-cnt">0</span>
+      <span id="fc-txt">0원</span>
+    </span>
+    <span class="fc-right">주문하기 →</span>
+  </button>
+</section>
+
+<!-- ==================== 4-STEP CHECKOUT FLOW ==================== -->
+<section id="view-flow" class="flow-view" hidden aria-label="주문 진행">
+  <header class="flow-hdr">
+    <div class="flow-hdr-in">
+      <button type="button" class="icon-back" id="flow-back" aria-label="뒤로 가기">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h2 id="flow-title">장바구니</h2>
+      <div style="width:44px"></div>
+    </div>
+    <ol class="stepbar" id="stepbar">
+      <li class="step-item" data-step="1"><span class="step-line"></span><span class="step-lbl">1. 담기</span></li>
+      <li class="step-item" data-step="2"><span class="step-line"></span><span class="step-lbl">2. 배송지 등록</span></li>
+      <li class="step-item" data-step="3"><span class="step-line"></span><span class="step-lbl">3. 결제확인</span></li>
+      <li class="step-item" data-step="4"><span class="step-line"></span><span class="step-lbl">4. 결제</span></li>
+    </ol>
+  </header>
+
+  <div class="flow-body" id="flow-body">
+    <div class="flow-body-in" id="flow-content"></div>
+  </div>
+
+  <footer class="flow-foot" id="flow-foot">
+    <div class="flow-foot-in" id="flow-foot-in"></div>
+  </footer>
+</section>
+
+<!-- ==================== MENU DETAIL / INFO / SESSION SHEET ==================== -->
+<div class="overlay" id="overlay" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 id="sheet-title">메뉴 상세</h2>
+      <button type="button" class="close-btn" id="sheet-close" aria-label="닫기">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+    <div class="sheet-foot" id="sheet-foot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  const PROVIDERS = {
+    kakao:  { label: '카카오', color: '#E6CF00', badge: '카카오 OAuth 세션' },
+    naver:  { label: '네이버', color: '#03C75A', badge: '네이버 OAuth 세션' },
+    apple:  { label: 'Apple',  color: '#666666', badge: 'Apple OAuth 세션' },
+    google: { label: 'Google', color: '#4285F4', badge: 'Google OAuth 세션' }
+  };
+
+  const BRANCHES = [
+    {
+      id: 'gangdong',
+      name: '강동 본점',
+      fullName: '과일양품 강동 본점',
+      shortSub: '영업 중 · 명일동',
+      statusText: '영업 중',
+      statusCls: 'branch-tag-live',
+      hours: '매일 12:00 ~ 01:00',
+      addr: '서울 강동구 상암로67길 5 2층',
+      note: '강동구 배달 전용 매장',
+      samples: [
+        { key: 'myeongil', label: '강동구 명일동 (예시)', addr: '서울 강동구 동남로73길 00 (시연)', detail: '102동 804호', phone: '010-0000-1234', gate: '#1234*' },
+        { key: 'godeok', label: '강동구 고덕동 (예시)', addr: '서울 강동구 고덕로 000 (시연)', detail: '205동 1502호', phone: '010-0000-5678', gate: '경비실 호출' }
+      ]
+    },
+    {
+      id: 'dasan',
+      name: '다산점',
+      fullName: '과일양품 다산점',
+      shortSub: '2027.05 오픈 예정',
+      statusText: '2027.05 예정',
+      statusCls: 'branch-tag-pre',
+      hours: '오픈 후 운영시간 등록 예정',
+      addr: '경기 남양주시 다산순환로 438 2층',
+      note: '2027년 5월 오픈 목표 · 현재 시연 주문만 체험 가능',
+      samples: [
+        { key: 'dasan1', label: '남양주 다산1동 (예시)', addr: '경기 남양주시 다산순환로 000 (시연)', detail: '103동 902호', phone: '010-0000-2468', gate: '#5678*' },
+        { key: 'jigeum', label: '남양주 지금동 (예시)', addr: '경기 남양주시 다산중앙로 00 (시연)', detail: '301동 1104호', phone: '010-0000-1357', gate: '경비실 호출' }
+      ]
+    }
+  ];
+
+  const branchById = (id) => BRANCHES.find((b) => b.id === id) || BRANCHES[0];
+
+  function renderBranchCards(targetEl, currentId, attrName='data-branch') {
+    if (!targetEl) return;
+    targetEl.innerHTML = BRANCHES.map((b) => `
+      <button type="button" class="branch-card ${b.id === currentId ? 'on' : ''}" ${attrName}="${esc(b.id)}" aria-pressed="${b.id === currentId ? 'true' : 'false'}">
+        <span class="branch-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <span class="branch-meta">
+          <strong>${esc(b.name)}</strong>
+          <span>${esc(b.shortSub)}</span>
+        </span>
+      </button>
+    `).join('');
+  }
+
+  const SLIDES = [
+    { img: 'img/hero.jpg', kicker: 'SIGNATURE', title: '과일양품 1,800mL', sub: '새벽시장 제철 생과일 · 강동 본점' },
+    { img: 'img/strawberry.jpg', kicker: 'STRAWBERRY', title: '빼곡한 딸기빙수', sub: '생딸기를 빈틈없이' },
+    { img: 'img/mango.jpg', kicker: 'APPLE MANGO', title: '페루산 애플망고빙수', sub: '부드러운 과육, 짙은 향' },
+    { img: 'img/mango_gold.jpg', kicker: 'GOLD MANGO', title: '태국산 골드망고빙수', sub: '매끈한 과육, 은은한 단맛' },
+    { img: 'img/matcha.jpg', kicker: 'JEJU MATCHA', title: '제주 말차빙수', sub: '쌉싸름한 말차의 여운' }
+  ];
+
+  // 메뉴명·가격은 실제 매장 기준(부가세 포함). 메론빙수는 시즌 종료 상태 반영.
+  const MENU = [
+    {
+      id: 'strawberry', cat: 'fruit', badge: '대표', badgeType: 'hot',
+      name: '빼곡한 딸기빙수', price: 23000, img: 'img/strawberry.jpg',
+      desc: '눈꽃얼음 위로 생딸기를 빼곡하게 올린 대표 빙수.',
+      origin: '딸기: 국내산 [확인 필요]', allergy: '우유(유제품) 등 [확인 필요]'
+    },
+    {
+      id: 'mango', cat: 'fruit', badge: '겨울제철', badgeType: 'hot',
+      name: '[페루산] 애플망고빙수', price: 29000, img: 'img/mango.jpg',
+      desc: '페루산 애플망고의 짙은 향과 부드러운 과육.',
+      note: '연출 이미지 · 실제 메뉴 사진 준비 중',
+      origin: '애플망고: 페루산 (켄트 품종)', allergy: '우유(유제품) 등 [확인 필요]'
+    },
+    {
+      id: 'mango_gold', cat: 'fruit', badge: '인기', badgeType: '',
+      name: '[태국산] 골드망고빙수', price: 24000, img: 'img/mango_gold.jpg',
+      desc: '태국산 골드망고의 매끈한 과육과 은은한 단맛.',
+      origin: '골드망고: 태국산 [확인 필요]', allergy: '우유(유제품) 등 [확인 필요]'
+    },
+    {
+      id: 'melon', cat: 'fruit', badge: '시즌 종료', badgeType: 'end', soldout: true,
+      name: '얼음마저 메론빙수', price: 22000, img: 'img/melon.jpg',
+      desc: '과육부터 얼음까지 메론 맛을 담은 시즌 빙수.',
+      note: '시즌 종료로 현재 주문할 수 없어요',
+      origin: '메론: 국내산 [확인 필요]', allergy: '우유(유제품) 등 [확인 필요]'
+    },
+    {
+      id: 'injeolmi', cat: 'classic', badge: '베스트', badgeType: 'hot',
+      name: '인절미 팥빙수', price: 13000, img: 'img/injeolmi.jpg',
+      desc: '쫀득한 인절미와 부드러운 수제 저당팥의 조화.',
+      origin: '팥·콩고물 [확인 필요]', allergy: '우유·대두 등 [확인 필요]'
+    },
+    {
+      id: 'injeolmi_pick', cat: 'classic', badge: '추천조합', badgeType: '',
+      name: '[과일양Pick 조합] 인절미 팥빙수', price: 16500, img: 'img/injeolmi.jpg',
+      desc: '과일양픽 추천 토핑을 더해 풍성하게 담은 인절미 팥빙수.',
+      origin: '팥·콩고물 [확인 필요]', allergy: '우유·대두 등 [확인 필요]'
+    },
+    {
+      id: 'soboro', cat: 'classic', badge: '', badgeType: '',
+      name: '소보루팥빙수', price: 14000, img: 'img/soboro.jpg',
+      desc: '바삭한 소보루와 부드러운 팥이 어우러진 빙수.',
+      origin: '팥 [확인 필요]', allergy: '우유·밀 등 [확인 필요]'
+    },
+    {
+      id: 'lotus', cat: 'classic', badge: '', badgeType: '',
+      name: '로투스 커피빙수', price: 15000, img: 'img/lotus.jpg',
+      desc: '로투스의 바삭함에 깊은 커피 향을 더한 빙수.',
+      origin: '원두 [확인 필요]', allergy: '우유·밀 등 [확인 필요]'
+    },
+    {
+      id: 'matcha', cat: 'classic', badge: '리뉴얼', badgeType: '',
+      name: '제주 말차빙수', price: 16000, img: 'img/matcha.jpg',
+      desc: '제주 말차의 쌉싸름한 맛이 은은하게 남는 빙수.',
+      origin: '말차: 제주 [확인 필요]', allergy: '우유 등 [확인 필요]'
+    },
+    {
+      id: 'choco_matcha', cat: 'classic', badge: '', badgeType: '',
+      name: '초코 말차 숲 빙수', price: 17500, img: 'img/choco_matcha.jpg',
+      desc: '초코의 달콤함과 말차의 쌉싸름함을 함께.',
+      origin: '말차: 제주 [확인 필요]', allergy: '우유·밀 등 [확인 필요]'
+    },
+    {
+      id: 'cheese', cat: 'classic', badge: '', badgeType: '',
+      name: '큐브치즈폭탄빙수', price: 18500, img: 'img/cheese.jpg',
+      desc: '한입 크기 큐브치즈가 씹히는 고소한 빙수.',
+      origin: '치즈 [확인 필요]', allergy: '우유·밀 등 [확인 필요]'
+    },
+    {
+      id: 'milk_ice', cat: 'classic', badge: '', badgeType: '',
+      name: '눈꽃우유얼음(토핑X)', price: 9000, img: 'img/milk_ice.jpg',
+      desc: '토핑 없이, 곱게 갈린 우유얼음만 담았습니다.',
+      origin: '우유 베이스 [확인 필요]', allergy: '우유(유제품)'
+    },
+    // 사이드 · 추가토핑 (쿠팡이츠 노출 19종 실판매가 기준)
+    { id: 'top_cube_cheese', cat: 'side', badge: '인기', badgeType: 'hot', name: '큐브치즈 50g', price: 3000, img: 'img/top_cube_cheese.jpg', desc: '부드럽고 고소한 큐브 치즈케익 토핑.', origin: '치즈 [확인 필요]', allergy: '우유·밀 등 [확인 필요]' },
+    { id: 'top_soboro', cat: 'side', badge: '', badgeType: '', name: '소보루 70g', price: 2500, img: 'img/top_soboro.jpg', desc: '바삭하게 구운 고소한 소보루 크럼블.', origin: '밀 등 [확인 필요]', allergy: '밀·우유 등 [확인 필요]' },
+    { id: 'top_pat', cat: 'side', badge: '수제', badgeType: 'hot', name: '저당수제팥 150g', price: 2000, img: 'img/top_pat.jpg', desc: '비정제 사탕수수원당으로 직접 끓인 저당 수제팥.', origin: '적두: 페루산, 캐나다산', allergy: '확인 필요' },
+    { id: 'top_chocoball', cat: 'side', badge: '', badgeType: '', name: '초코볼 10알', price: 2000, img: 'img/top_chocoball.jpg', desc: '바삭한 식감의 달콤한 초코볼 토핑.', origin: '초코볼 [확인 필요]', allergy: '우유·대두·밀 등 [확인 필요]' },
+    { id: 'top_cheese_crumble', cat: 'side', badge: '', badgeType: '', name: '치즈크럼블 50g', price: 1800, img: 'img/top_cheese_crumble.jpg', desc: '고소한 치즈 풍미가 진한 바삭한 크럼블.', origin: '치즈크럼블 [확인 필요]', allergy: '우유·밀 등 [확인 필요]' },
+    { id: 'top_injeolmi_tteok', cat: 'side', badge: '인기', badgeType: 'hot', name: '인절미떡 80g', price: 1800, img: 'img/top_injeolmi_tteok.jpg', desc: '콩고물을 듬뿍 묻힌 쫀득한 미니 인절미떡.', origin: '떡·콩고물 [확인 필요]', allergy: '대두 등 [확인 필요]' },
+    { id: 'top_lotus_crumble', cat: 'side', badge: '', badgeType: '', name: '로투스크럼블 50g', price: 1800, img: 'img/top_lotus_crumble.jpg', desc: '시나몬 향과 바삭함이 살아 있는 로투스 크럼블.', origin: '로투스 [확인 필요]', allergy: '밀·대두 등 [확인 필요]' },
+    { id: 'top_matcha_syrup', cat: 'side', badge: '', badgeType: '', name: '말차시럽', price: 1800, img: 'img/top_matcha_syrup.jpg', desc: '쌉싸름한 제주 말차 향을 더하는 진한 시럽.', origin: '말차: 제주 [확인 필요]', allergy: '확인 필요' },
+    { id: 'top_coconut', cat: 'side', badge: '', badgeType: '', name: '코코넛젤리 100g', price: 1500, img: 'img/top_coconut.jpg', desc: '탱글하게 씹히는 달콤한 나타드코코 젤리.', origin: '코코넛젤리 [확인 필요]', allergy: '확인 필요' },
+    { id: 'top_dwaejiba', cat: 'side', badge: '', badgeType: '', name: '돼지바크런치 60g', price: 1500, img: 'img/top_dwaejiba.jpg', desc: '초코와 비스킷이 어우러진 달콤한 크런치.', origin: '크런치 [확인 필요]', allergy: '밀·우유·대두 등 [확인 필요]' },
+    { id: 'top_strawberry_jam', cat: 'side', badge: '수제', badgeType: '', name: '수제생딸기잼', price: 1500, img: 'img/top_strawberry_jam.jpg', desc: '생딸기 과육을 살려 만든 상큼한 수제 딸기잼.', origin: '딸기: 국내산 [확인 필요]', allergy: '확인 필요' },
+    { id: 'top_chex', cat: 'side', badge: '', badgeType: '', name: '초코첵스 시리얼 25g', price: 1300, img: 'img/top_chex.jpg', desc: '우유얼음과 잘 어울리는 바삭한 초코 시리얼.', origin: '시리얼 [확인 필요]', allergy: '밀·대두 등 [확인 필요]' },
+    { id: 'top_choco_syrup', cat: 'side', badge: '', badgeType: '', name: '초코시럽', price: 1300, img: 'img/top_choco_syrup.jpg', desc: '달콤하고 진한 초코 풍미를 더하는 시럽.', origin: '초코시럽 [확인 필요]', allergy: '우유·대두 등 [확인 필요]' },
+    { id: 'top_milk', cat: 'side', badge: '', badgeType: '', name: '서울우유 200ml', price: 1200, img: 'img/top_milk.jpg', desc: '부드럽게 부어 먹는 개별 팩 서울우유 200ml.', origin: '원유: 국내산', allergy: '우유(유제품)' },
+    { id: 'top_popping_boba', cat: 'side', badge: '', badgeType: '', name: '팝핑보바', price: 1200, img: 'img/top_popping_boba.jpg', desc: '입안에서 톡 터지는 과즙 팝핑보바 토핑.', origin: '팝핑보바 [확인 필요]', allergy: '확인 필요' },
+    { id: 'top_caramel_syrup', cat: 'side', badge: '', badgeType: '', name: '카라멜시럽', price: 1200, img: 'img/top_caramel_syrup.jpg', desc: '고소하고 달콤하게 어울리는 카라멜 시럽.', origin: '카라멜시럽 [확인 필요]', allergy: '우유 등 [확인 필요]' },
+    { id: 'top_cornfrost', cat: 'side', badge: '', badgeType: '', name: '콘푸로스트 25g', price: 1000, img: 'img/top_cornfrost.jpg', desc: '바삭한 식감을 더하는 클래식 콘플레이크.', origin: '시리얼 [확인 필요]', allergy: '확인 필요' },
+    { id: 'top_chapssal', cat: 'side', badge: '', badgeType: '', name: '찹쌀떡 1개', price: 1000, img: 'img/top_chapssal.jpg', desc: '달콤한 팥앙금이 들어간 쫀득한 찹쌀떡 1개.', origin: '찹쌀떡 [확인 필요]', allergy: '확인 필요' },
+    { id: 'top_condensed_milk', cat: 'side', badge: '추천', badgeType: 'hot', name: '연유', price: 1000, img: 'img/top_condensed_milk.jpg', desc: '빙수의 달콤함을 부드럽게 채워 주는 연유 추가.', origin: '연유 [확인 필요]', allergy: '우유(유제품)' }
+  ];
+
+  const PAY_METHODS = [
+    { id: 'card', label: '신용 · 체크카드', desc: '포트원 V2 결제 위임 (카드번호 미저장)' },
+    { id: 'kakaopay', label: '카카오페이', desc: '간편결제 승인 (시연)' },
+    { id: 'naverpay', label: '네이버페이', desc: '간편결제 승인 (시연)' },
+    { id: 'tosspay', label: '토스페이', desc: '간편결제 승인 (시연)' }
+  ];
+
+  const ORDER_STEPS = ['주문완료', '매장접수', '제조중', '배달출발', '배달완료'];
+  const DELIVERY_FEE = 3000;
+  const FREE_DELIVERY_MIN = 30000;
+
+  const MEMO_CHIPS = [
+    '문 앞에 놓아주세요',
+    '초인종 누르지 말아주세요',
+    '직접 받을게요'
+  ];
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const won = (n) => Number(n || 0).toLocaleString('ko-KR') + '원';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const itemById = (id) => MENU.find((m) => m.id === id) || null;
+
+  // Storage helpers (key-by-key, write only on user action!)
+  const lsGet = (k, fb=null) => { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+
+  // Ephemeral delivery draft (session only — never saved to member DB / localStorage)
+  const state = {
+    provider: lsGet('gyp_auth_provider', ''),
+    branchId: branchById(lsGet('gyp_branch', 'gangdong')).id,
+    cat: 'all',
+    slideIdx: 0,
+    flowStep: 0, // 0 = closed, 1 = cart, 2 = address, 3 = confirm, 4 = payment/done
+    paying: false,
+    payMethod: 'kakaopay',
+    agree: false,
+    agreeCancel: false,
+    addrErr: '',
+    draft: {
+      addr: '',
+      detail: '',
+      phone: '',
+      memo: '문 앞에 놓아주세요',
+      gate: ''
+    },
+    lastOrder: null,
+    qty: {}
+  };
+
+  // Load saved per-item quantities & latest order receipt
+  MENU.forEach((m) => {
+    const q = parseInt(lsGet('gyp_qty_' + m.id, '0'), 10);
+    if (q > 0 && !m.soldout) state.qty[m.id] = q;
+  });
+  try {
+    const rawOrder = lsGet('gyp_last_order', '');
+    if (rawOrder) state.lastOrder = JSON.parse(rawOrder);
+  } catch (e) {}
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+  }
+
+  function cartEntries() {
+    return MENU.filter((m) => (state.qty[m.id] || 0) > 0).map((m) => ({ item: m, qty: state.qty[m.id] }));
+  }
+  function cartCount() {
+    return cartEntries().reduce((s, e) => s + e.qty, 0);
+  }
+  function cartSubtotal() {
+    return cartEntries().reduce((s, e) => s + e.item.price * e.qty, 0);
+  }
+  function calcFee(sub) {
+    if (sub <= 0) return 0;
+    return sub >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+  }
+
+  function setQty(id, next) {
+    const m = itemById(id);
+    if (!m || m.soldout) return;
+    const v = Math.max(0, Math.min(20, next));
+    if (v === 0) {
+      delete state.qty[id];
+      lsDel('gyp_qty_' + id);
+    } else {
+      state.qty[id] = v;
+      lsSet('gyp_qty_' + id, String(v));
+    }
+    renderMenu();
+    renderCartBar();
+    if (state.flowStep === 1) renderFlow();
+  }
+
+  function clearCart() {
+    MENU.forEach((m) => {
+      delete state.qty[m.id];
+      lsDel('gyp_qty_' + m.id);
+    });
+    renderMenu();
+    renderCartBar();
+  }
+
+  function setBranch(id, showMsg=true) {
+    const b = branchById(id);
+    if (state.branchId === b.id && showMsg) return;
+    state.branchId = b.id;
+    lsSet('gyp_branch', b.id);
+    syncBranchUI();
+    if (state.flowStep === 1 || state.flowStep === 2 || state.flowStep === 3) renderFlow();
+    if (showMsg) {
+      showToast(b.id === 'dasan' ? '다산점 선택 (2027.05 오픈 예정 · 시연용)' : '강동 본점으로 선택했어요');
+    }
+  }
+
+  function syncBranchUI() {
+    const b = branchById(state.branchId);
+    renderBranchCards($('#main-branch-grid'), b.id, 'data-branch');
+    const lbl = $('#store-label');
+    if (lbl) lbl.textContent = b.name;
+    const stripTitle = $('#strip-title');
+    if (stripTitle) stripTitle.innerHTML = `${esc(b.fullName)} <span class="${esc(b.statusCls)}">${esc(b.statusText)}</span>`;
+    const stripSub = $('#strip-sub');
+    if (stripSub) stripSub.textContent = b.id === 'dasan'
+      ? `${b.addr} · ${b.note}`
+      : `${b.hours} · ${b.addr}`;
+    const firstHeroSub = $('.hero-slide:first-child .hero-cap p');
+    if (firstHeroSub) firstHeroSub.textContent = `새벽시장 제철 생과일 · ${b.name}`;
+  }
+
+  // ---------- Views ----------
+  function syncRootView() {
+    syncBranchUI();
+    const loggedIn = Boolean(state.provider && PROVIDERS[state.provider]);
+    $('#view-login').hidden = loggedIn;
+    $('#view-main').hidden = !loggedIn;
+    if (loggedIn) {
+      const p = PROVIDERS[state.provider];
+      $('#sess-dot').style.background = p.color;
+      $('#sess-label').textContent = p.label;
+      renderHero();
+      syncBranchUI();
+      renderMenu();
+      renderCartBar();
+      renderActiveOrderBar();
+    } else {
+      closeFlow();
+      closeSheet();
+    }
+  }
+
+  // ---------- Hero Carousel ----------
+  let heroBuilt = false;
+  function renderHero() {
+    if (!heroBuilt) {
+      heroBuilt = true;
+      $('#hero-track').innerHTML = SLIDES.map((s) => `
+        <div class="hero-slide">
+          <img src="${esc(s.img)}" alt="${esc(s.title)}">
+          <div class="hero-cap">
+            <span class="kicker">${esc(s.kicker)}</span>
+            <h2>${esc(s.title)}</h2>
+            <p>${esc(s.sub)}</p>
+          </div>
+        </div>
+      `).join('');
+      $('#hero-dots').innerHTML = SLIDES.map((_, i) => `
+        <button type="button" role="tab" data-slide="${i}" aria-label="${i+1}번 사진" aria-selected="${i===0?'true':'false'}"></button>
+      `).join('');
+      $('#hero-dots').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-slide]');
+        if (!btn) return;
+        goSlide(parseInt(btn.dataset.slide, 10));
+      });
+      $('#hero-prev').addEventListener('click', () => goSlide((state.slideIdx - 1 + SLIDES.length) % SLIDES.length));
+      $('#hero-next').addEventListener('click', () => goSlide((state.slideIdx + 1) % SLIDES.length));
+      const track = $('#hero-track');
+      let scrollRaf = 0;
+      track.addEventListener('scroll', () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          const w = track.clientWidth || 1;
+          const idx = Math.max(0, Math.min(SLIDES.length - 1, Math.round(track.scrollLeft / w)));
+          if (idx !== state.slideIdx) {
+            state.slideIdx = idx;
+            updateHeroIndicators();
+          }
+        });
+      }, { passive: true });
+    }
+    updateHeroIndicators();
+  }
+  function goSlide(idx) {
+    state.slideIdx = idx;
+    const track = $('#hero-track');
+    track.scrollTo({ left: track.clientWidth * idx, behavior: 'smooth' });
+    updateHeroIndicators();
+  }
+  function updateHeroIndicators() {
+    $('#hero-cnt').textContent = `${state.slideIdx + 1} / ${SLIDES.length}`;
+    $$('#hero-dots button').forEach((b, i) => b.setAttribute('aria-selected', i === state.slideIdx ? 'true' : 'false'));
+  }
+
+  // ---------- Menu List ----------
+  function menuRowHtml(m) {
+    const q = state.qty[m.id] || 0;
+    const badgeHtml = m.badge
+      ? `<div class="m-tags"><span class="m-tag ${esc(m.badgeType)}">${esc(m.badge)}</span></div>`
+      : '';
+    const ctrlHtml = m.soldout
+      ? `<button type="button" class="add-btn" disabled>시즌 종료</button>`
+      : (q > 0
+        ? `<div class="stepper" role="group" aria-label="${esc(m.name)} 수량">
+             <button type="button" data-step-item="${esc(m.id)}" data-delta="-1" aria-label="수량 줄이기">−</button>
+             <span>${q}</span>
+             <button type="button" data-step-item="${esc(m.id)}" data-delta="1" aria-label="수량 늘리기">+</button>
+           </div>`
+        : `<button type="button" class="add-btn" data-add="${esc(m.id)}">+ 담기</button>`);
+    return `
+      <article class="menu-row ${m.soldout ? 'soldout' : ''}">
+        <div class="m-info" data-detail="${esc(m.id)}" role="button" tabindex="0">
+          ${badgeHtml}
+          <h4 class="m-name">${esc(m.name)}</h4>
+          <p class="m-desc">${esc(m.desc)}</p>
+          ${m.note ? `<p class="m-note">${esc(m.note)}</p>` : ''}
+          <div class="m-price">${Number(m.price).toLocaleString('ko-KR')}<span class="won">원</span></div>
+        </div>
+        <div class="m-side">
+          <div class="m-thumb" data-detail="${esc(m.id)}" role="button" tabindex="0">
+            <img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy">
+          </div>
+          ${ctrlHtml}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderMenu() {
+    const titleMap = { all: '전체 메뉴', fruit: '생과일 빙수', classic: '스페셜 · 클래식', side: '사이드 · 추가토핑' };
+    $('#menu-sec-title').textContent = titleMap[state.cat] || '전체 메뉴';
+    if (state.cat === 'all') {
+      const bingsu = MENU.filter((m) => m.cat !== 'side');
+      const sides = MENU.filter((m) => m.cat === 'side');
+      $('#menu-sec-cnt').textContent = `${MENU.length}개`;
+      $('#menu-list').innerHTML = `
+        <div class="menu-group-lbl"><strong>빙수 메뉴</strong><span>${bingsu.length}개</span></div>
+        ${bingsu.map(menuRowHtml).join('')}
+        <div class="menu-group-lbl"><strong>사이드 · 추가토핑</strong><span>${sides.length}개</span></div>
+        ${sides.map(menuRowHtml).join('')}
+      `;
+      return;
+    }
+    const filtered = MENU.filter((m) => m.cat === state.cat);
+    $('#menu-sec-cnt').textContent = `${filtered.length}개`;
+    $('#menu-list').innerHTML = filtered.map(menuRowHtml).join('');
+  }
+
+  function renderCartBar() {
+    const cnt = cartCount();
+    const sub = cartSubtotal();
+    const topBadge = $('#top-badge');
+    const floatBar = $('#float-cart');
+    if (cnt > 0) {
+      topBadge.textContent = String(cnt);
+      topBadge.hidden = false;
+      floatBar.hidden = false;
+      $('#fc-cnt').textContent = String(cnt);
+      $('#fc-txt').textContent = won(sub);
+    } else {
+      topBadge.hidden = true;
+      floatBar.hidden = true;
+    }
+  }
+
+  function renderActiveOrderBar() {
+    const bar = $('#active-order-bar');
+    if (state.lastOrder) {
+      const idx = Math.max(0, Math.min(ORDER_STEPS.length - 1, state.lastOrder.trackIdx || 0));
+      const bName = state.lastOrder.branchName ? `${state.lastOrder.branchName} · ` : '';
+      bar.hidden = false;
+      $('#aob-title').textContent = `${ORDER_STEPS[idx]} · ${bName}${state.lastOrder.orderNo}`;
+      $('#aob-sub').textContent = `${won(state.lastOrder.total)} · 눌러서 영수증·배달 상태 보기`;
+    } else {
+      bar.hidden = true;
+    }
+  }
+
+  // ---------- Sheet (Menu Detail / Store Info / Session) ----------
+  function openSheet(title, bodyHtml, footHtml='') {
+    $('#sheet-title').textContent = title;
+    $('#sheet-body').innerHTML = bodyHtml;
+    $('#sheet-foot').innerHTML = footHtml;
+    $('#sheet-foot').hidden = !footHtml;
+    $('#overlay').hidden = false;
+    document.body.classList.add('locked');
+  }
+  function closeSheet() {
+    $('#overlay').hidden = true;
+    if (state.flowStep === 0) document.body.classList.remove('locked');
+  }
+
+  function openMenuDetail(id) {
+    const m = itemById(id);
+    if (!m) return;
+    let dQty = Math.max(1, state.qty[id] || 1);
+    const body = `
+      <img class="d-img" src="${esc(m.img)}" alt="${esc(m.name)}">
+      <div>
+        ${m.badge ? `<span class="m-tag ${esc(m.badgeType)}">${esc(m.badge)}</span>` : ''}
+        <h3 class="d-title" style="margin-top:6px">${esc(m.name)}</h3>
+        <div class="d-price">${won(m.price)}</div>
+      </div>
+      <p class="d-desc">${esc(m.desc)}</p>
+      ${m.note ? `<p class="tiny faint">${esc(m.note)}</p>` : ''}
+      <div class="d-meta">
+        <div class="d-meta-row"><span>용량</span><strong>1800ml 대용량 (보냉백 포함)</strong></div>
+        <div class="d-meta-row"><span>원산지</span><strong>${esc(m.origin)}</strong></div>
+        <div class="d-meta-row"><span>알레르기</span><strong>${esc(m.allergy)}</strong></div>
+        <div class="d-meta-row"><span>부가세</span><strong>과세 (가격 포함)</strong></div>
+      </div>
+    `;
+    const foot = m.soldout
+      ? `<button type="button" class="btn-primary" disabled>시즌 종료로 주문할 수 없어요</button>`
+      : `<div class="d-cta-row">
+           <div class="stepper light">
+             <button type="button" id="d-minus" aria-label="수량 줄이기">−</button>
+             <span id="d-qty">${dQty}</span>
+             <button type="button" id="d-plus" aria-label="수량 늘리기">+</button>
+           </div>
+           <button type="button" class="btn-primary accent" id="d-add">${won(m.price * dQty)} 담기</button>
+         </div>`;
+    openSheet('메뉴 상세', body, foot);
+    if (!m.soldout) {
+      const syncBtn = () => {
+        $('#d-qty').textContent = String(dQty);
+        $('#d-add').textContent = `${won(m.price * dQty)} 담기`;
+      };
+      $('#d-minus').addEventListener('click', () => { dQty = Math.max(1, dQty - 1); syncBtn(); });
+      $('#d-plus').addEventListener('click', () => { dQty = Math.min(20, dQty + 1); syncBtn(); });
+      $('#d-add').addEventListener('click', () => {
+        setQty(m.id, dQty);
+        closeSheet();
+        showToast(`${m.name} ${dQty}개 담았어요`);
+      });
+    }
+  }
+
+  function openStoreSheet() {
+    const cur = state.branchId;
+    openSheet('주문 지점 선택', `
+      <p class="small muted">주문할 지점을 체크해 주세요. 지점별 영업 상태와 배달 권역이 분리됩니다.</p>
+      <div style="display:flex;flex-direction:column;gap:10px" id="sheet-branch-list">
+        ${BRANCHES.map((b) => `
+          <button type="button" class="branch-card ${b.id === cur ? 'on' : ''}" data-sheet-branch="${esc(b.id)}" style="width:100%;padding:13px 14px">
+            <span class="branch-chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="branch-meta" style="gap:3px;flex:1">
+              <strong style="display:flex;align-items:center;gap:6px;font-size:14.5px">${esc(b.fullName)} <span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></strong>
+              <span style="font-size:12px">${esc(b.addr)}</span>
+              <span style="font-size:11.5px">${esc(b.hours)}</span>
+            </span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="box soft">
+        <p class="tiny muted" style="line-height:1.5">※ 강동 본점·다산점은 <strong>동일 사업자(지점 추가)</strong> 기준 포트원 V2 서브 MID로 정산 분리 예정입니다. 다산점은 2027년 5월 오픈 목표(현재 시연 체험용).</p>
+      </div>
+    `);
+    $$('[data-sheet-branch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setBranch(btn.dataset.sheetBranch, true);
+        closeSheet();
+      });
+    });
+  }
+
+  function openSessionSheet() {
+    const p = PROVIDERS[state.provider] || { label: 'SNS', badge: 'SNS 세션' };
+    openSheet('로그인 세션 · 연동 해제', `
+      <div class="box soft">
+        <div class="box-head">
+          <strong>${esc(p.badge)}</strong>
+          <span class="m-tag">단기 세션</span>
+        </div>
+        <p class="small muted">회원가입 없이 SNS 계정으로 인증된 단기 세션입니다.<br>회원 프로필·비밀번호는 자체 DB에 저장하지 않습니다.</p>
+      </div>
+      ${state.lastOrder ? `<button type="button" class="btn-secondary" id="sess-order-btn">최근 주문 상태 보기 (${esc(state.lastOrder.orderNo)})</button>` : ''}
+      <button type="button" class="btn-secondary" id="sess-logout-btn">로그아웃 (세션 종료)</button>
+      <button type="button" class="btn-secondary" id="sess-unlink-btn" style="border-color:rgb(239 98 83 / .45);color:var(--accent-text)">SNS 연동 해제 (계정 삭제 · 앱스토어 필수)</button>
+      <p class="tiny faint" style="line-height:1.45">※ 실제 출시 시 연동 해제(탈퇴)는 재인증 후 각 SNS(카카오·네이버·Apple·Google) revoke API를 호출하며, 법정 거래기록(5년/3년)만 분리 보관합니다.</p>
+    `);
+    const ordBtn = $('#sess-order-btn');
+    if (ordBtn) ordBtn.addEventListener('click', () => { closeSheet(); openFlow(4); });
+    $('#sess-logout-btn').addEventListener('click', () => {
+      state.provider = '';
+      lsDel('gyp_auth_provider');
+      closeSheet();
+      syncRootView();
+      showToast('로그아웃했어요');
+    });
+    $('#sess-unlink-btn').addEventListener('click', () => {
+      state.provider = '';
+      state.draft = { addr: '', detail: '', phone: '', memo: '문 앞에 놓아주세요', gate: '' };
+      lsDel('gyp_auth_provider');
+      closeSheet();
+      syncRootView();
+      showToast('SNS 연동 해제 시연 완료 (법정 거래기록만 분리 보관)');
+    });
+  }
+
+  // ---------- 4-Step Checkout Flow ----------
+  function openFlow(step) {
+    state.flowStep = step;
+    state.addrErr = '';
+    $('#view-flow').hidden = false;
+    document.body.classList.add('locked');
+    renderFlow();
+    $('#flow-body').scrollTop = 0;
+  }
+  function closeFlow() {
+    state.flowStep = 0;
+    state.paying = false;
+    $('#view-flow').hidden = true;
+    if ($('#overlay').hidden) document.body.classList.remove('locked');
+    renderActiveOrderBar();
+  }
+
+  function renderFlow() {
+    const step = state.flowStep;
+    const isDelivered = step === 4 && !state.paying && state.lastOrder && state.lastOrder.trackIdx >= ORDER_STEPS.length - 1;
+    const titles = { 1: '담기 (장바구니)', 2: '배송지 등록', 3: '결제확인', 4: state.paying ? '결제 진행 중' : (isDelivered ? '배달 완료' : '결제 완료') };
+    $('#flow-title').textContent = titles[step] || '';
+    $$('#stepbar .step-item').forEach((li) => {
+      const s = parseInt(li.dataset.step, 10);
+      li.classList.toggle('done', s < step || (step === 4 && !state.paying && s === 4));
+      li.classList.toggle('cur', s === step && !(step === 4 && !state.paying));
+    });
+
+    if (step === 1) renderStepCart();
+    else if (step === 2) renderStepAddress();
+    else if (step === 3) renderStepConfirm();
+    else if (step === 4) renderStepPayment();
+  }
+
+  // STEP 1: 담기
+  function renderStepCart() {
+    const entries = cartEntries();
+    const sub = cartSubtotal();
+    const fee = calcFee(sub);
+    const total = sub + fee;
+    const freeGap = Math.max(0, FREE_DELIVERY_MIN - sub);
+
+    if (entries.length === 0) {
+      $('#flow-content').innerHTML = `
+        <div class="box" style="text-align:center;padding:34px 16px">
+          <strong style="font-size:16px">담긴 메뉴가 없어요</strong>
+          <p class="small muted">메뉴를 담고 배송지 등록 → 결제확인 → 결제 순서를 체험해 보세요.</p>
+        </div>
+      `;
+      $('#flow-foot-in').innerHTML = `<button type="button" class="btn-primary" id="f-back-menu">메뉴 보러 가기</button>`;
+      $('#f-back-menu').addEventListener('click', closeFlow);
+      return;
+    }
+
+    const lines = entries.map(({ item, qty }) => `
+      <div class="cart-line">
+        <img class="cart-thumb" src="${esc(item.img)}" alt="${esc(item.name)}">
+        <div class="cart-meta">
+          <strong>${esc(item.name)}</strong>
+          <span>${won(item.price * qty)}</span>
+        </div>
+        <div class="cart-ctrl">
+          <div class="stepper light">
+            <button type="button" data-f-step="${esc(item.id)}" data-delta="-1" aria-label="감소">−</button>
+            <span>${qty}</span>
+            <button type="button" data-f-step="${esc(item.id)}" data-delta="1" aria-label="증가">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const pickIds = ['top_condensed_milk', 'top_pat', 'top_injeolmi_tteok', 'top_cube_cheese'];
+    const suggests = pickIds.map(itemById).filter((m) => m && !state.qty[m.id]).slice(0, 3);
+    const sugHtml = suggests.length ? `
+      <div class="box soft">
+        <div class="box-head"><strong>함께 담기 좋은 사이드 · 토핑</strong></div>
+        ${suggests.map((m) => `
+          <div class="q-add-row">
+            <div class="q-add-info"><strong>${esc(m.name)}</strong><span>${won(m.price)}</span></div>
+            <button type="button" class="q-add-btn" data-q-add="${esc(m.id)}">+ 담기</button>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    const b = branchById(state.branchId);
+    $('#flow-content').innerHTML = `
+      <div class="box soft">
+        <div class="box-head">
+          <strong>주문 지점: ${esc(b.fullName)}</strong>
+          <button type="button" class="link-btn" id="c-switch-branch">지점 변경</button>
+        </div>
+        <p class="tiny muted">${esc(b.addr)} · ${esc(b.statusText)}</p>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <strong>담은 메뉴 (${cartCount()}개)</strong>
+          <button type="button" class="link-btn" id="f-clear">비우기</button>
+        </div>
+        ${lines}
+      </div>
+      ${sugHtml}
+      <div class="box">
+        <div class="sum-rows">
+          <div class="sum-row"><span>상품 금액</span><strong>${won(sub)}</strong></div>
+          <div class="sum-row"><span>배달팁 (시연 예시)</span><strong>${fee === 0 ? '무료' : won(fee)}</strong></div>
+          <div class="sum-row total"><span>예상 결제 금액</span><strong>${won(total)}</strong></div>
+        </div>
+        <p class="tiny faint">${freeGap > 0 ? `${won(freeGap)} 더 담으면 배달팁 무료 (30,000원 기준 예시)` : '무료 배달 기준을 채웠어요!'}</p>
+      </div>
+    `;
+    $('#flow-foot-in').innerHTML = `
+      <button type="button" class="btn-primary accent" id="f-to-addr">배송지 등록하기 · ${won(total)}</button>
+    `;
+
+    $('#c-switch-branch').addEventListener('click', openStoreSheet);
+    $('#f-clear').addEventListener('click', () => { clearCart(); renderFlow(); });
+    $$('[data-f-step]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.fStep;
+      setQty(id, (state.qty[id] || 0) + parseInt(b.dataset.delta, 10));
+    }));
+    $$('[data-q-add]').forEach((b) => b.addEventListener('click', () => {
+      setQty(b.dataset.qAdd, 1);
+      showToast('메뉴를 추가했어요');
+    }));
+    $('#f-to-addr').addEventListener('click', () => openFlow(2));
+  }
+
+  // STEP 2: 배송지 등록
+  function renderStepAddress() {
+    const d = state.draft;
+    const b = branchById(state.branchId);
+    $('#flow-content').innerHTML = `
+      <div class="box">
+        <div class="box-head"><strong>주문 지점 체크 (필수)</strong><span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></div>
+        <div class="branch-grid" id="addr-branch-grid"></div>
+        <p class="tiny muted">${b.id === 'dasan' ? '다산점은 2027년 5월 오픈 예정입니다. 현재는 주문 흐름 시연용으로만 선택할 수 있어요.' : esc(b.addr)}</p>
+      </div>
+
+      <div class="box soft">
+        <div class="box-head"><strong>일회성 배송지 입력</strong><span class="m-tag">회원 DB 미저장</span></div>
+        <p class="tiny muted" style="line-height:1.5">입력하신 주소·연락처·공동현관 비번은 <strong>이번 주문 배달에만</strong> 쓰이고, 배달 완료 시 자동 파기됩니다.</p>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>시연용 빠른 채우기 (${esc(b.name)} 권역)</strong></div>
+        <div class="chips">
+          ${b.samples.map((sp) => `<button type="button" class="chip" data-sample="${esc(sp.key)}">${esc(sp.label)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="fld">
+          <label for="in-addr">배달 주소 (필수)</label>
+          <input id="in-addr" type="text" placeholder="예: ${esc(b.id === 'dasan' ? '경기 남양주시 다산순환로 00' : '서울 강동구 상암로67길 00')}" value="${esc(d.addr)}">
+        </div>
+        <div class="fld">
+          <label for="in-detail">상세 주소 · 동/호수 (필수)</label>
+          <input id="in-detail" type="text" placeholder="예: 101동 1204호" value="${esc(d.detail)}">
+        </div>
+        <div class="fld">
+          <label for="in-phone">받는 분 연락처 (필수)</label>
+          <input id="in-phone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" value="${esc(d.phone)}">
+        </div>
+        <div class="fld">
+          <label>배달 요청사항</label>
+          <div class="chips">
+            ${MEMO_CHIPS.map((c) => `<button type="button" class="chip" data-memo="${esc(c)}" aria-pressed="${d.memo === c ? 'true' : 'false'}">${esc(c)}</button>`).join('')}
+          </div>
+          <input id="in-memo" type="text" placeholder="직접 입력" value="${esc(d.memo)}">
+        </div>
+        <div class="fld">
+          <label for="in-gate">공동현관 비밀번호 (선택 · 완료 후 자동 파기)</label>
+          <input id="in-gate" type="text" placeholder="예: 종 #1234 또는 없음" value="${esc(d.gate)}">
+        </div>
+        ${state.addrErr ? `<div class="err-txt">${esc(state.addrErr)}</div>` : ''}
+      </div>
+    `;
+    $('#flow-foot-in').innerHTML = `
+      <button type="button" class="btn-primary accent" id="f-to-confirm">이 주소로 계속</button>
+    `;
+
+    const bindVal = (id, key) => {
+      $(id).addEventListener('input', (e) => { state.draft[key] = e.target.value; });
+    };
+    bindVal('#in-addr', 'addr');
+    bindVal('#in-detail', 'detail');
+    bindVal('#in-phone', 'phone');
+    bindVal('#in-memo', 'memo');
+    bindVal('#in-gate', 'gate');
+
+    $$('[data-memo]').forEach((b) => b.addEventListener('click', () => {
+      state.draft.memo = b.dataset.memo;
+      $('#in-memo').value = b.dataset.memo;
+      $$('[data-memo]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.memo === b.dataset.memo ? 'true' : 'false'));
+    }));
+
+    renderBranchCards($('#addr-branch-grid'), state.branchId, 'data-addr-branch');
+    $$('[data-addr-branch]').forEach((btn) => btn.addEventListener('click', () => {
+      setBranch(btn.dataset.addrBranch, true);
+    }));
+
+    $$('[data-sample]').forEach((bBtn) => bBtn.addEventListener('click', () => {
+      const sp = b.samples.find((x) => x.key === bBtn.dataset.sample);
+      if (sp) {
+        state.draft.addr = sp.addr;
+        state.draft.detail = sp.detail;
+        state.draft.phone = sp.phone;
+        state.draft.gate = sp.gate;
+      }
+      state.addrErr = '';
+      renderStepAddress();
+    }));
+
+    $('#f-to-confirm').addEventListener('click', () => {
+      if (!state.draft.addr.trim() || !state.draft.detail.trim() || !state.draft.phone.trim()) {
+        state.addrErr = '배달 주소, 상세 주소, 연락처를 입력해 주세요. (위 시연 버튼으로 바로 채울 수 있어요)';
+        renderStepAddress();
+        return;
+      }
+      state.addrErr = '';
+      openFlow(3);
+    });
+  }
+
+  // STEP 3: 결제확인
+  function renderStepConfirm() {
+    const entries = cartEntries();
+    const sub = cartSubtotal();
+    const fee = calcFee(sub);
+    const total = sub + fee;
+    const d = state.draft;
+    const b = branchById(state.branchId);
+    const p = PROVIDERS[state.provider] || { badge: 'SNS 세션' };
+    const gateMask = d.gate.trim() ? '입력됨 (배달 완료 시 파기)' : '없음';
+
+    $('#flow-content').innerHTML = `
+      <div class="box">
+        <div class="box-head">
+          <strong>주문 지점 · 배송지</strong>
+          <button type="button" class="link-btn" id="c-edit-addr">수정</button>
+        </div>
+        <div class="kv-row"><span>주문 지점</span><strong>${esc(b.fullName)} (${esc(b.statusText)})</strong></div>
+        <div class="kv-row"><span>로그인 인증</span><strong>${esc(p.badge)}</strong></div>
+        <div class="kv-row"><span>배달 주소</span><strong>${esc(d.addr)} ${esc(d.detail)}</strong></div>
+        <div class="kv-row"><span>연락처</span><strong>${esc(d.phone)}</strong></div>
+        <div class="kv-row"><span>요청사항</span><strong>${esc(d.memo || '없음')}</strong></div>
+        <div class="kv-row"><span>공동현관 비번</span><strong>${esc(gateMask)}</strong></div>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <strong>주문 메뉴 확인 (${cartCount()}개)</strong>
+          <button type="button" class="link-btn" id="c-edit-cart">수정</button>
+        </div>
+        ${entries.map(({ item, qty }) => `
+          <div class="kv-row">
+            <span>${esc(item.name)} × ${qty}</span>
+            <strong>${won(item.price * qty)}</strong>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>결제수단 선택</strong><span class="tiny faint">온라인 선결제 · 포트원 V2 시연</span></div>
+        ${PAY_METHODS.map((pm) => `
+          <button type="button" class="pay-opt ${state.payMethod === pm.id ? 'on' : ''}" data-pay="${esc(pm.id)}">
+            <span class="radio"></span>
+            <span><strong>${esc(pm.label)}</strong><span>${esc(pm.desc)}</span></span>
+          </button>
+        `).join('')}
+        <p class="tiny faint">만나서 카드결제는 노쇼·단말기 관리 부담으로 1차 출시에서 제외했습니다.</p>
+      </div>
+
+      <div class="box">
+        <div class="sum-rows">
+          <div class="sum-row"><span>상품 금액</span><strong>${won(sub)}</strong></div>
+          <div class="sum-row"><span>배달팁 (시연 예시)</span><strong>${fee === 0 ? '무료' : won(fee)}</strong></div>
+          <div class="sum-row total"><span>최종 결제 금액</span><strong>${won(total)}</strong></div>
+        </div>
+        <p class="tiny faint">부가세 포함 · 동일 사업자 지점별 서브 MID 정산(시연)</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <label class="agree-row">
+          <input type="checkbox" id="c-agree" ${state.agree ? 'checked' : ''}>
+          <span>[필수] 주문·배달을 위해 주소·연락처·요청사항(선택 입력 포함)을 이용하며, 배달 후 파기합니다. 거래기록은 법정기간 보관합니다.</span>
+        </label>
+        <label class="agree-row">
+          <input type="checkbox" id="c-agree-cancel" ${state.agreeCancel ? 'checked' : ''}>
+          <span>[필수] 주문 내용을 확인했으며, 제조 시작 후 단순 변심 취소는 제한될 수 있음에 동의합니다. (하자·오배송 제외)</span>
+        </label>
+      </div>
+    `;
+
+    $('#flow-foot-in').innerHTML = `
+      <button type="button" class="btn-primary accent" id="f-pay-now" ${(state.agree && state.agreeCancel) ? '' : 'disabled'}>${won(total)} 결제하기</button>
+      <p class="tiny faint" style="text-align:center">누르면 4단계 결제 승인 시연 화면으로 넘어갑니다.</p>
+    `;
+
+    $('#c-edit-addr').addEventListener('click', () => openFlow(2));
+    $('#c-edit-cart').addEventListener('click', () => openFlow(1));
+    $$('[data-pay]').forEach((b) => b.addEventListener('click', () => {
+      state.payMethod = b.dataset.pay;
+      renderStepConfirm();
+    }));
+    const syncPayReady = () => { $('#f-pay-now').disabled = !(state.agree && state.agreeCancel); };
+    $('#c-agree').addEventListener('change', (e) => {
+      state.agree = e.target.checked;
+      syncPayReady();
+    });
+    $('#c-agree-cancel').addEventListener('change', (e) => {
+      state.agreeCancel = e.target.checked;
+      syncPayReady();
+    });
+    $('#f-pay-now').addEventListener('click', runDemoPayment);
+  }
+
+  // STEP 4: 결제 승인 → 완료 영수증
+  function runDemoPayment() {
+    const entries = cartEntries();
+    if (!entries.length) return;
+    const sub = cartSubtotal();
+    const fee = calcFee(sub);
+    const total = sub + fee;
+    const pm = PAY_METHODS.find((x) => x.id === state.payMethod) || PAY_METHODS[0];
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const mmdd = pad(now.getMonth() + 1) + pad(now.getDate());
+    const seq = String(Math.floor(1000 + Math.random() * 9000));
+    const orderNo = `GYP-${mmdd}-${seq}`;
+    const approval = pm.id === 'onsite' ? '만나서 단말기 결제 예정' : `DEMO-PG-${Math.floor(100000 + Math.random() * 900000)}`;
+
+    state.paying = true;
+    openFlow(4);
+
+    setTimeout(() => {
+      const b = branchById(state.branchId);
+      state.lastOrder = {
+        orderNo,
+        branchId: b.id,
+        branchName: b.name,
+        branchFullName: b.fullName,
+        at: `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,
+        payLabel: pm.label,
+        approval,
+        provider: state.provider,
+        addr: `${state.draft.addr} ${state.draft.detail}`,
+        memo: state.draft.memo || '없음',
+        items: entries.map(({ item, qty }) => ({ name: item.name, qty, amt: item.price * qty })),
+        sub, fee, total,
+        trackIdx: 0,
+        wiped: false
+      };
+      lsSet('gyp_last_order', JSON.stringify(state.lastOrder));
+      clearCart();
+      // Keep draft cleared after order so sensitive fields don't linger
+      state.draft.gate = '';
+      state.agree = false;
+      state.agreeCancel = false;
+      state.paying = false;
+      renderFlow();
+      renderActiveOrderBar();
+    }, 1050);
+  }
+
+  function renderStepPayment() {
+    if (state.paying) {
+      $('#flow-content').innerHTML = `
+        <div class="pg-wait">
+          <div class="spinner" aria-hidden="true"></div>
+          <h3 style="font-size:18px;font-weight:900">결제 승인을 확인하고 있어요</h3>
+          <p class="small muted">카드번호는 과일양품 서버에 저장되지 않아요.<br>(프로토타입 PG 시연 중)</p>
+        </div>
+      `;
+      $('#flow-foot-in').innerHTML = `<button type="button" class="btn-secondary" disabled>처리 중…</button>`;
+      return;
+    }
+
+    const o = state.lastOrder;
+    if (!o) { closeFlow(); return; }
+    const idx = Math.max(0, Math.min(ORDER_STEPS.length - 1, o.trackIdx || 0));
+    const doneAll = idx >= ORDER_STEPS.length - 1;
+
+    $('#flow-content').innerHTML = `
+      <div class="done-head">
+        <div class="done-stamp">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h3>${doneAll ? '배달이 완료되었어요' : '결제가 완료되었어요'}</h3>
+        <p>${esc(o.orderNo)} · ${esc(o.at)}</p>
+      </div>
+
+      <div class="box">
+        <div class="box-head">
+          <strong>실시간 주문 상태</strong>
+          <span class="m-tag hot">${esc(ORDER_STEPS[idx])}</span>
+        </div>
+        <div class="track-steps">
+          ${ORDER_STEPS.map((st, i) => `
+            <div class="t-step ${i < idx ? 'done' : (i === idx ? 'cur' : '')}">
+              <span class="t-bar"></span>
+              <span>${esc(st)}</span>
+            </div>
+          `).join('')}
+        </div>
+        ${o.wiped
+          ? `<div class="wiped-pill">배달 완료 · 상세주소·공동현관 비번이 파기됐습니다</div>`
+          : `<button type="button" class="btn-secondary" id="t-next">다음 단계 시연 (${esc(ORDER_STEPS[Math.min(idx + 1, ORDER_STEPS.length - 1)])})</button>`}
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>결제 내역</strong></div>
+        ${o.branchFullName ? `<div class="kv-row"><span>주문 지점</span><strong>${esc(o.branchFullName)}</strong></div>` : ''}
+        <div class="kv-row"><span>결제수단</span><strong>${esc(o.payLabel)}</strong></div>
+        <div class="kv-row"><span>승인번호</span><strong class="mono">${esc(o.approval)}</strong></div>
+        <div class="kv-row"><span>배송지</span><strong>${o.wiped ? '배달 완료 후 파기됨' : esc(o.addr)}</strong></div>
+        <div class="kv-row"><span>요청사항</span><strong>${o.wiped ? '파기됨' : esc(o.memo)}</strong></div>
+      </div>
+
+      <div class="box">
+        <div class="box-head"><strong>주문 메뉴</strong></div>
+        ${o.items.map((it) => `
+          <div class="kv-row"><span>${esc(it.name)} × ${it.qty}</span><strong>${won(it.amt)}</strong></div>
+        `).join('')}
+        <div class="sum-rows" style="border-top:1px solid var(--line);padding-top:8px">
+          <div class="sum-row"><span>상품 금액</span><strong>${won(o.sub)}</strong></div>
+          <div class="sum-row"><span>배달팁</span><strong>${o.fee === 0 ? '무료' : won(o.fee)}</strong></div>
+          <div class="sum-row total"><span>결제 금액</span><strong>${won(o.total)}</strong></div>
+        </div>
+      </div>
+    `;
+
+    $('#flow-foot-in').innerHTML = `
+      <button type="button" class="btn-primary" id="d-home">메뉴 화면으로 돌아가기</button>
+    `;
+
+    const nextBtn = $('#t-next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        o.trackIdx = Math.min(ORDER_STEPS.length - 1, (o.trackIdx || 0) + 1);
+        if (o.trackIdx === ORDER_STEPS.length - 1) {
+          o.wiped = true;
+          o.addr = '';
+          o.memo = '';
+          state.draft = { addr: '', detail: '', phone: '', memo: '문 앞에 놓아주세요', gate: '' };
+        }
+        lsSet('gyp_last_order', JSON.stringify(o));
+        renderFlow();
+        renderActiveOrderBar();
+      });
+    }
+    $('#d-home').addEventListener('click', closeFlow);
+  }
+
+  // ---------- Event Wiring ----------
+  document.addEventListener('click', (e) => {
+    const bBtn = e.target.closest('[data-branch]');
+    if (bBtn) setBranch(bBtn.dataset.branch, true);
+  });
+
+  $$('[data-login]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const prov = btn.dataset.login;
+      state.provider = prov;
+      lsSet('gyp_auth_provider', prov);
+      syncRootView();
+      showToast(`${PROVIDERS[prov].label} 계정으로 시작했어요 (회원 DB 미저장)`);
+    });
+  });
+
+  $('#btn-home').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $('#btn-store').addEventListener('click', openStoreSheet);
+  $('#btn-session').addEventListener('click', openSessionSheet);
+  $('#btn-cart-top').addEventListener('click', () => openFlow(1));
+  $('#float-cart').addEventListener('click', () => openFlow(1));
+  $('#active-order-bar').addEventListener('click', () => openFlow(4));
+
+  $('#cat-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    $$('#cat-tabs button').forEach((x) => x.setAttribute('aria-selected', x.dataset.cat === state.cat ? 'true' : 'false'));
+    renderMenu();
+  });
+
+  $('#menu-list').addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      const id = addBtn.dataset.add;
+      setQty(id, (state.qty[id] || 0) + 1);
+      const m = itemById(id);
+      if (m) showToast(`${m.name} 담았어요`);
+      return;
+    }
+    const stepBtn = e.target.closest('[data-step-item]');
+    if (stepBtn) {
+      const id = stepBtn.dataset.stepItem;
+      setQty(id, (state.qty[id] || 0) + parseInt(stepBtn.dataset.delta, 10));
+      return;
+    }
+    const det = e.target.closest('[data-detail]');
+    if (det) openMenuDetail(det.dataset.detail);
+  });
+
+  $('#menu-list').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const det = e.target.closest('[data-detail]');
+      if (det) { e.preventDefault(); openMenuDetail(det.dataset.detail); }
+    }
+  });
+
+  $('#flow-back').addEventListener('click', () => {
+    if (state.paying) return;
+    if (state.flowStep === 4) { closeFlow(); return; }
+    if (state.flowStep > 1) openFlow(state.flowStep - 1);
+    else closeFlow();
+  });
+
+  $('#scrim').addEventListener('click', closeSheet);
+  $('#sheet-close').addEventListener('click', closeSheet);
+
+  syncRootView();
+})();
+</script>
+</body>
+</html>
