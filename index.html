@@ -1474,6 +1474,59 @@ button{cursor:pointer}
   color:var(--text2);
   line-height:1.45;
 }
+/* v7.4: 이 기기 내 배송지 선택 저장(옵트인) · 불러오기 안내 칩 */
+.addr-loaded{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 9px 9px 12px;
+  border-radius:12px;
+  background:var(--green-soft);
+  border:1px solid #D5E0B8;
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.addr-loaded .al-left{display:flex;align-items:center;gap:6px;min-width:0}
+.addr-loaded .al-left span{line-height:1.3}
+.addr-loaded .ico{width:15px;height:15px;stroke-width:2.4}
+.addr-loaded .al-del{
+  flex:none;
+  min-height:36px;
+  padding:0 10px;
+  border-radius:9px;
+  border:1px solid #C5D4A4;
+  background:var(--card);
+  color:var(--text2);
+  font-size:11.5px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.addr-loaded .al-del:active{background:var(--soft2)}
+.optin-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  min-height:44px;
+  padding:11px 12px;
+  border:1px solid var(--line2);
+  border-radius:10px;
+  background:var(--card);
+  cursor:pointer;
+}
+.optin-row.on{border-color:var(--accent-line);background:var(--accent-soft)}
+.optin-row input{
+  width:20px;
+  height:20px;
+  margin:1px 0 0;
+  accent-color:var(--accent);
+  flex:none;
+}
+.optin-row .op-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.optin-row .op-txt strong{font-size:12.5px;font-weight:800;color:var(--text);line-height:1.4;letter-spacing:-.015em}
+.optin-row .op-txt em{font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.4}
 .kv-row{
   display:flex;
   justify-content:space-between;
@@ -2199,6 +2252,11 @@ body.locked .toast{
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
 
+  // v7.4: 이 기기 내 배송지 선택 저장(옵트인) — 키 5개로 분리, 사용자가 체크하고 주문을 완료할 때만 기록
+  const SAVED_ADDR_KEYS = ['gyp_save_addr_optin', 'gyp_saved_addr', 'gyp_saved_detail', 'gyp_saved_phone', 'gyp_saved_memo'];
+  const hasSavedAddr = () => Boolean((lsGet('gyp_saved_addr', '') || '').trim());
+  const clearSavedAddrKeys = () => { SAVED_ADDR_KEYS.forEach((k) => lsDel(k)); };
+
   // Ephemeral delivery draft (session only — never saved to member DB / localStorage)
   const state = {
     provider: lsGet('gyp_auth_provider', ''),
@@ -2211,6 +2269,9 @@ body.locked .toast{
     agree: false,
     agreeCancel: false,
     addrErr: '',
+    saveOptIn: false,        // v7.4: 기기 저장 선택 체크 상태 (기본 미체크 · 옵트인)
+    addrPrefilled: false,    // v7.4: 주문 흐름에서 저장 주소를 한 번만 불러오기 위한 플래그
+    addrLoadedFromSaved: false,
     draft: {
       addr: '',
       detail: '',
@@ -2760,6 +2821,23 @@ body.locked .toast{
   // ---------- 4-Step Checkout Flow ----------
   function openFlow(step) {
     if (step >= 1 && step <= 3 && !branchOrderable()) { openDasanBlockSheet(); return; }
+    if (step === 2 && !state.addrPrefilled) {
+      state.addrPrefilled = true;
+      if (hasSavedAddr()) {
+        // 저장된 주소가 있으면 자동 채우기 (공동현관 비밀번호는 저장하지 않으므로 항상 빈칸)
+        state.draft.addr = lsGet('gyp_saved_addr', '');
+        state.draft.detail = lsGet('gyp_saved_detail', '');
+        state.draft.phone = lsGet('gyp_saved_phone', '');
+        const sm = lsGet('gyp_saved_memo', null);
+        if (sm !== null) state.draft.memo = sm;
+        state.draft.gate = '';
+        state.saveOptIn = true;
+        state.addrLoadedFromSaved = true;
+      } else {
+        state.saveOptIn = false;
+        state.addrLoadedFromSaved = false;
+      }
+    }
     state.flowStep = step;
     state.addrErr = '';
     $('#view-flow').hidden = false;
@@ -2770,6 +2848,9 @@ body.locked .toast{
   function closeFlow() {
     state.flowStep = 0;
     state.paying = false;
+    state.addrPrefilled = false;
+    state.addrLoadedFromSaved = false;
+    state.saveOptIn = false;
     $('#view-flow').hidden = true;
     if ($('#overlay').hidden) document.body.classList.remove('locked');
     renderActiveOrderBar();
@@ -2891,7 +2972,16 @@ body.locked .toast{
     const d = state.draft;
     const b = branchById(state.branchId);
     const isGuest = state.provider === 'guest';
+    const savedLoaded = state.addrLoadedFromSaved && hasSavedAddr();
     $('#flow-content').innerHTML = `
+      ${savedLoaded ? `
+      <div class="addr-loaded" id="addr-loaded-chip">
+        <div class="al-left">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span>이 기기에 저장된 주소를 불러왔어요</span>
+        </div>
+        <button type="button" class="al-del" id="addr-clear-saved">저장 주소 지우기</button>
+      </div>` : ''}
       ${isGuest ? `
       <div class="box soft">
         <div class="box-head"><strong>비회원 주문</strong><span class="m-tag">일회성</span></div>
@@ -2905,8 +2995,16 @@ body.locked .toast{
       </div>
 
       <div class="box soft">
-        <div class="box-head"><strong>일회성 배송지 입력</strong><span class="m-tag">회원 DB 미저장</span></div>
-        <p class="tiny muted" style="line-height:1.5">입력하신 주소·연락처·공동현관 비번은 <strong>이번 주문 배달에만</strong> 쓰이고, 배달 완료 시 자동 파기됩니다.</p>
+        <div class="box-head"><strong>배송지 입력</strong><span class="m-tag">서버 DB 미저장</span></div>
+        <p class="tiny muted" style="line-height:1.5">서버에는 저장하지 않고 배달 완료 후 파기됩니다. 아래 체크 시에만 이 기기에 주소·연락처가 남아요.</p>
+        <label class="optin-row ${state.saveOptIn ? 'on' : ''}">
+          <input type="checkbox" id="in-save-optin" ${state.saveOptIn ? 'checked' : ''}>
+          <span class="op-txt">
+            <strong>다음 주문을 위해 이 기기에 주소·연락처 저장 (선택 · 서버 미전송)</strong>
+            ${isGuest ? '<em>비회원도 선택 시 이 기기에만 저장돼요.</em>' : ''}
+            <em>공동현관 비밀번호는 보안을 위해 저장하지 않고 매번 새로 입력합니다.</em>
+          </span>
+        </label>
       </div>
 
       <div class="box">
@@ -2937,7 +3035,7 @@ body.locked .toast{
           <input id="in-memo" type="text" placeholder="직접 입력" value="${esc(d.memo)}">
         </div>
         <div class="fld">
-          <label for="in-gate">공동현관 비밀번호 (선택 · 완료 후 자동 파기)</label>
+          <label for="in-gate">공동현관 비밀번호 (선택 · 기기/서버 미저장 · 완료 후 파기)</label>
           <input id="in-gate" type="text" placeholder="예: 종 #1234 또는 없음" value="${esc(d.gate)}">
         </div>
         ${state.addrErr ? `<div class="err-txt">${esc(state.addrErr)}</div>` : ''}
@@ -2955,6 +3053,34 @@ body.locked .toast{
     bindVal('#in-phone', 'phone');
     bindVal('#in-memo', 'memo');
     bindVal('#in-gate', 'gate');
+
+    $('#in-save-optin').addEventListener('change', (e) => {
+      state.saveOptIn = e.target.checked;
+      if (!state.saveOptIn) {
+        const hadSaved = hasSavedAddr();
+        // 체크를 풀면 이 기기에 저장된 주소·연락처 키를 즉시 삭제
+        clearSavedAddrKeys();
+        state.addrLoadedFromSaved = false;
+        renderStepAddress();
+        if (hadSaved) showToast('기기에 저장된 주소·연락처를 삭제했어요');
+        return;
+      }
+      renderStepAddress();
+    });
+
+    const clearSavedBtn = $('#addr-clear-saved');
+    if (clearSavedBtn) clearSavedBtn.addEventListener('click', () => {
+      clearSavedAddrKeys();
+      state.draft.addr = '';
+      state.draft.detail = '';
+      state.draft.phone = '';
+      state.draft.memo = '';
+      state.saveOptIn = false;
+      state.addrLoadedFromSaved = false;
+      state.addrErr = '';
+      renderStepAddress();
+      showToast('기기에 저장된 주소·연락처를 삭제했어요');
+    });
 
     $$('[data-memo]').forEach((b) => b.addEventListener('click', () => {
       state.draft.memo = b.dataset.memo;
@@ -3132,12 +3258,25 @@ body.locked .toast{
         items: entries.map(({ item, qty }) => ({ name: item.name, qty, amt: item.price * qty })),
         sub, fee, total,
         trackIdx: 0,
-        wiped: false
+        wiped: false,
+        deviceSaved: Boolean(state.saveOptIn)
       };
       lsSet('gyp_last_order', JSON.stringify(state.lastOrder));
+      // v7.4: '이 기기에 저장'을 체크하고 주문을 완료한 경우에만 기록, 체크 안 했으면 저장 키 즉시 삭제 (공동현관 비번은 항상 제외)
+      if (state.saveOptIn) {
+        lsSet('gyp_saved_addr', state.draft.addr.trim());
+        lsSet('gyp_saved_detail', state.draft.detail.trim());
+        lsSet('gyp_saved_phone', state.draft.phone.trim());
+        lsSet('gyp_saved_memo', state.draft.memo);
+        lsSet('gyp_save_addr_optin', '1');
+      } else {
+        clearSavedAddrKeys();
+      }
       clearCart();
-      // Keep draft cleared after order so sensitive fields don't linger
-      state.draft.gate = '';
+      // 배달지 정보는 주문 후 메모리에서도 즉시 비움 — 다음 주문 배송지 화면에서 (저장한 경우에만) 다시 불러옴
+      state.draft = { addr: '', detail: '', phone: '', memo: '문 앞에 놓아주세요', gate: '' };
+      state.addrPrefilled = false;
+      state.addrLoadedFromSaved = false;
       state.agree = false;
       state.agreeCancel = false;
       state.paying = false;
@@ -3227,6 +3366,12 @@ body.locked .toast{
           <div class="sum-row"><span>배달팁</span><strong>${o.fee === 0 ? '무료' : won(o.fee)}</strong></div>
           <div class="sum-row total"><span>결제 금액</span><strong>${won(o.total)}</strong></div>
         </div>
+      </div>
+
+      <div class="box soft">
+        <div class="box-head"><strong>배달 정보 파기 안내</strong><span class="m-tag">서버 미저장</span></div>
+        <p class="tiny muted" style="line-height:1.5">서버에 전달된 배달 정보(주소·연락처·공동현관 비번)는 배달 완료 후 자동 파기됩니다.</p>
+        ${(o.deviceSaved && hasSavedAddr()) ? `<p class="tiny muted" style="line-height:1.5">이 기기에 저장한 주소·연락처는 직접 삭제하기 전까지 이 기기에만 남습니다.</p>` : ''}
       </div>
 
       <p class="tiny faint" style="text-align:center;line-height:1.45">${o.guest
