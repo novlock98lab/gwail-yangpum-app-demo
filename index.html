@@ -160,41 +160,66 @@ button{cursor:pointer}
   color:var(--muted);
   background:var(--soft2);
 }
-/* v7.1: 브랜드 로고 쇼케이스 로그인 (로고 · 카카오 메인 · SNS 3열 · 슬림 비회원 링크) */
+/* v7.2: 원형 로고 프레임 · SINCE 2003/과일양품만 · SNS 세로 1열 스택(네이버·Google·Apple) */
 .login-top{
   justify-content:flex-end;
 }
 .login-split{
   flex:1;
   min-height:0;
-  margin-top:4px;
+  margin-top:2px;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:12px;
+  gap:10px;
 }
 .login-top-zone{
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:10px;
   flex:none;
 }
 .login-brand-showcase{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
-  padding:4px 0 2px;
+  gap:8px;
+  padding:2px 0 0;
   text-align:center;
 }
+.login-logo-circle{
+  width:148px;
+  height:148px;
+  flex:none;
+  border-radius:50%;
+  background:#F5F2EA;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  box-shadow:0 10px 24px rgb(43 27 18 / .10), 0 2px 6px rgb(43 27 18 / .06);
+  forced-color-adjust:none;
+  -webkit-forced-color-adjust:none;
+}
 .login-logo{
-  width:clamp(176px, 56vw, 224px);
+  width:92%;
   height:auto;
   display:block;
   object-fit:contain;
+  transform:scale(1.06);
   forced-color-adjust:none;
   -webkit-forced-color-adjust:none;
-  filter:drop-shadow(0 8px 18px rgb(0 0 0 / .12));
+}
+@media (prefers-color-scheme: dark){
+  .login-logo-circle{
+    border-color:rgba(245,242,234,0.22);
+    box-shadow:0 12px 28px rgb(0 0 0 / .55);
+  }
+}
+@media (max-height: 820px){
+  .login-logo-circle{width:136px;height:136px}
+  .login-split{gap:8px}
 }
 .login-brand-title{
   display:flex;
@@ -216,16 +241,6 @@ button{cursor:pointer}
   letter-spacing:-.05em;
   line-height:1.15;
   color:var(--text);
-}
-.login-brand-title .b-slogan{
-  margin-top:1px;
-  font-size:12px;
-  font-weight:600;
-  letter-spacing:-.01em;
-  color:var(--muted);
-}
-@media (prefers-color-scheme: dark){
-  .login-logo{filter:drop-shadow(0 10px 24px rgb(0 0 0 / .6))}
 }
 .kakao-card{
   flex:none;
@@ -277,24 +292,25 @@ button{cursor:pointer}
   flex:none;
 }
 .sns-row{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  display:flex;
+  flex-direction:column;
   gap:8px;
   flex:none;
 }
 .sns-row .sns-btn{
-  min-height:50px;
-  padding:0 6px;
-  gap:6px;
-  font-size:13px;
+  width:100%;
+  min-height:46px;
+  padding:0 12px;
+  gap:9px;
+  font-size:14px;
   border-radius:11px;
   white-space:nowrap;
 }
-.sns-row .sns-btn svg{width:17px;height:17px}
+.sns-row .sns-btn svg{width:18px;height:18px}
 .guest-btn{
   width:100%;
   flex:none;
-  min-height:44px;
+  min-height:40px;
   padding:0 14px;
   border-radius:12px;
   border:1px solid var(--line2);
@@ -403,9 +419,9 @@ button{cursor:pointer}
 .sns-btn svg{width:19px;height:19px;flex:none}
 .sns-kakao{background:#FEE500;color:#191919}
 .sns-naver{background:#03C75A;color:#FFFFFF}
-.sns-apple{background:#111111;color:#FFFFFF;border-color:#2F2F2F}
+.sns-apple{background:#111111;color:#FFFFFF;border-color:#111111}
 @media (prefers-color-scheme: dark){
-  .sns-apple{background:#F4F4F4;color:#111111;border-color:#F4F4F4}
+  .sns-apple{background:#FFFFFF;color:#111111;border-color:#FFFFFF}
 }
 .sns-google{background:#FFFFFF;color:#1F1F1F;border-color:#DADCE0}
 .privacy-box{
@@ -1806,11 +1822,12 @@ body.locked .toast{
       <!-- 상단: 브랜드 로고 + 카카오 메인 로그인 -->
       <div class="login-top-zone">
         <div class="login-brand-showcase">
-          <img class="login-logo" src="img/logo-mark-badge.png" width="434" height="288" alt="과일양품 로고 — 바나나 배">
+          <div class="login-logo-circle">
+            <img class="login-logo" src="img/logo-circle.png" width="434" height="288" alt="과일양품 로고 — 바나나 배">
+          </div>
           <div class="login-brand-title">
             <span class="b-en">SINCE 2003</span>
             <strong class="b-ko">과일양품</strong>
-            <span class="b-slogan">생과일 1,800mL 대용량 빙수</span>
           </div>
         </div>
         <div class="kakao-card">
@@ -1834,13 +1851,13 @@ body.locked .toast{
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M15.4 12.6L8.3 3H3.5v18h5.1v-9.6l7.1 9.6h4.8V3h-5.1z"/></svg>
             네이버
           </button>
-          <button type="button" class="sns-btn sns-apple" data-login="apple" aria-label="Apple로 계속하기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.9 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.7 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
-            Apple
-          </button>
           <button type="button" class="sns-btn sns-google" data-login="google" aria-label="Google로 계속하기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.6C4.6 19.7 8 22 12 22z"/><path fill="#FBBC05" d="M6.3 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8 2 4.6 4.3 3 7.5l3.3 2.6c.8-2.4 3.1-4.2 5.7-4.2z"/></svg>
             Google
+          </button>
+          <button type="button" class="sns-btn sns-apple" data-login="apple" aria-label="Apple로 계속하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.9 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.7 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+            Apple
           </button>
         </div>
         <button type="button" class="guest-btn" data-login="guest">
