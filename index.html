@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko" data-wide>
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -141,15 +140,32 @@ button{cursor:pointer}
   color:var(--muted);
   background:var(--soft2);
 }
+/* v7: 상·하 반반 분할 로그인 (상단 카카오 메인 / 하단 기타 SNS · 비회원 주문) */
+.login-split{
+  flex:1;
+  min-height:0;
+  margin-top:4px;
+  display:grid;
+  grid-template-rows:minmax(auto,1fr) auto minmax(auto,1fr);
+  row-gap:8px;
+}
+.login-top-zone{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:0;
+}
 .login-hero{
-  margin-top:10px;
+  flex:1;
+  min-height:96px;
   position:relative;
   border-radius:14px;
   overflow:hidden;
   background:#1A1A1A;
-  aspect-ratio:4/3;
 }
 .login-hero img{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:cover;
@@ -159,44 +175,116 @@ button{cursor:pointer}
   content:'';
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg, transparent 42%, rgb(0 0 0 / .68) 100%);
+  background:linear-gradient(180deg, transparent 38%, rgb(0 0 0 / .7) 100%);
 }
 .login-hero-cap{
   position:absolute;
-  left:16px;
-  right:16px;
-  bottom:14px;
+  left:14px;
+  right:14px;
+  bottom:11px;
   z-index:1;
   color:#FFFFFF;
 }
 .login-hero-cap strong{
   display:block;
-  font-size:18px;
+  font-size:15.5px;
   font-weight:800;
   letter-spacing:-.03em;
   line-height:1.25;
 }
 .login-hero-cap span{
   display:block;
-  margin-top:3px;
-  font-size:12px;
-  color:rgb(255 255 255 / .86);
+  margin-top:2px;
+  font-size:11.5px;
+  color:rgb(255 255 255 / .88);
 }
-.login-copy{
-  margin-top:13px;
+.kakao-card{
+  flex:none;
+  border-radius:16px;
+  background:#FFFBE0;
+  border:1.5px solid #EFD84A;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
-.login-copy h1{
-  font-size:22px;
+.kc-copy h1{
+  font-size:20px;
   font-weight:900;
   letter-spacing:-.04em;
-  line-height:1.18;
+  line-height:1.2;
+  color:#191919;
 }
-.login-copy p{
-  margin-top:4px;
-  font-size:12.5px;
-  color:var(--muted);
+.kc-copy p{
+  margin-top:3px;
+  font-size:11.5px;
+  font-weight:600;
+  color:#6A5A00;
   line-height:1.4;
 }
+.kc-copy p strong{font-weight:900;color:#191919}
+.sns-btn.kakao-main{
+  min-height:56px;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:-.02em;
+  gap:9px;
+  box-shadow:0 4px 14px rgb(254 229 0 / .38);
+}
+.sns-btn.kakao-main svg{width:22px;height:22px}
+@media (prefers-color-scheme: dark){
+  .kakao-card{background:#2B2708;border-color:#6A5D00}
+  .kc-copy h1{color:#FEF6A8}
+  .kc-copy p{color:#DDD180}
+  .kc-copy p strong{color:#FEE500}
+  .sns-btn.kakao-main{box-shadow:0 4px 14px rgb(0 0 0 / .45)}
+}
+.login-bottom-zone{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:0;
+  justify-content:flex-start;
+}
+.sns-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  flex:none;
+}
+.sns-row .sns-btn{
+  min-height:50px;
+  padding:0 6px;
+  gap:6px;
+  font-size:13px;
+  border-radius:11px;
+  white-space:nowrap;
+}
+.sns-row .sns-btn svg{width:17px;height:17px}
+.guest-btn{
+  width:100%;
+  flex:1;
+  min-height:92px;
+  max-height:280px;
+  padding:12px;
+  border-radius:16px;
+  border:1.5px solid var(--text);
+  background:var(--card);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  text-align:center;
+  transition:transform .12s ease, background .15s ease;
+}
+.guest-btn:active{transform:scale(.985);background:var(--soft)}
+.guest-meta{display:flex;flex-direction:column;gap:2px}
+.guest-meta strong{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.guest-meta span{font-size:12px;color:var(--muted);line-height:1.35}
+.guest-extra{font-size:11px;color:var(--faint);line-height:1.35}
+.guest-go{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--accent-text)}
 .branch-pick-box{
   margin-top:12px;
 }
@@ -255,7 +343,6 @@ button{cursor:pointer}
 .branch-meta span{font-size:10.5px;color:var(--muted);line-height:1.25}
 .branch-card.on .branch-meta span{color:var(--text2);font-weight:600}
 .sns-divider{
-  margin-top:13px;
   display:flex;
   align-items:center;
   gap:10px;
@@ -269,12 +356,6 @@ button{cursor:pointer}
   flex:1;
   height:1px;
   background:var(--line);
-}
-.sns-list{
-  margin-top:8px;
-  display:flex;
-  flex-direction:column;
-  gap:7px;
 }
 .sns-btn{
   width:100%;
@@ -301,7 +382,8 @@ button{cursor:pointer}
 }
 .sns-google{background:#FFFFFF;color:#1F1F1F;border-color:#DADCE0}
 .privacy-box{
-  margin-top:11px;
+  margin-top:10px;
+  flex:none;
   padding:9px 12px;
   border-radius:10px;
   background:var(--soft);
@@ -1672,12 +1754,13 @@ button{cursor:pointer}
   font-size:13px;
   font-weight:700;
   padding:10px 16px;
-  border-radius:999px;
+  border-radius:16px;
   box-shadow:var(--shadow-sm);
-  white-space:nowrap;
+  white-space:normal;
+  text-align:center;
+  line-height:1.4;
+  width:max-content;
   max-width:calc(100% - 32px);
-  overflow:hidden;
-  text-overflow:ellipsis;
 }
 @media (prefers-color-scheme: dark){
   .toast{background:#F4F4F4;color:#111111}
@@ -1690,49 +1773,66 @@ body.locked .toast{
 </head>
 <body>
 
-<!-- ==================== SCREEN 1: SNS-ONLY LOGIN ==================== -->
-<section id="view-login" class="login-view" aria-label="SNS 로그인">
+<!-- ==================== SCREEN 1: LOGIN (v7 상·하 반반 분할) ==================== -->
+<section id="view-login" class="login-view" aria-label="로그인 및 비회원 주문">
   <div class="login-in">
     <div class="login-top">
       <div class="brand-mark">
         <span class="b-en">SINCE 2003</span>
         <span class="b-ko">과일양품</span>
       </div>
-      <span class="demo-tag">프로토타입 v6</span>
+      <span class="demo-tag">프로토타입 v7</span>
     </div>
 
-    <div class="login-hero">
-      <img src="img/hero.jpg" alt="과일양품 생과일빙수 대표 사진">
-      <div class="login-hero-cap">
-        <strong>1800ml 대용량 생과일빙수</strong>
-        <span>매일 새벽시장에서 직접 선별한 제철 생과일</span>
+    <div class="login-split">
+      <!-- 상단: 카카오 메인 로그인 -->
+      <div class="login-top-zone">
+        <div class="login-hero">
+          <img src="img/hero.jpg" alt="과일양품 생과일빙수 대표 사진">
+          <div class="login-hero-cap">
+            <strong>1800ml 대용량 생과일빙수</strong>
+            <span>매일 새벽시장에서 직접 선별한 제철 생과일</span>
+          </div>
+        </div>
+        <div class="kakao-card">
+          <div class="kc-copy">
+            <h1>카카오로 1초 시작</h1>
+            <p>로그인 시 과일양품 채널 추가<strong>(선택)</strong>도 한 번에 · 신메뉴 소식</p>
+          </div>
+          <button type="button" class="sns-btn sns-kakao kakao-main" data-login="kakao">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.32-9.5 7.42 0 2.66 1.8 4.99 4.5 6.3l-.95 3.53c-.08.3.26.54.52.36l4.18-2.78c.41.04.83.06 1.25.06 5.25 0 9.5-3.32 9.5-7.42S17.25 3.5 12 3.5z"/></svg>
+            카카오로 계속하기
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div class="login-copy">
-      <h1>과일양품,<br>SNS로 시작하세요.</h1>
-      <p>회원가입 없이 이용 중인 SNS 계정으로 메뉴를 둘러보세요.</p>
-    </div>
+      <div class="sns-divider">또는 다른 방법으로 시작</div>
 
-    <div class="sns-divider">SNS 계정으로 계속하기</div>
-
-    <div class="sns-list">
-      <button type="button" class="sns-btn sns-kakao" data-login="kakao">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.32-9.5 7.42 0 2.66 1.8 4.99 4.5 6.3l-.95 3.53c-.08.3.26.54.52.36l4.18-2.78c.41.04.83.06 1.25.06 5.25 0 9.5-3.32 9.5-7.42S17.25 3.5 12 3.5z"/></svg>
-        카카오로 계속하기
-      </button>
-      <button type="button" class="sns-btn sns-naver" data-login="naver">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M15.4 12.6L8.3 3H3.5v18h5.1v-9.6l7.1 9.6h4.8V3h-5.1z"/></svg>
-        네이버로 계속하기
-      </button>
-      <button type="button" class="sns-btn sns-apple" data-login="apple">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.9 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.7 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
-        Apple로 계속하기
-      </button>
-      <button type="button" class="sns-btn sns-google" data-login="google">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.6C4.6 19.7 8 22 12 22z"/><path fill="#FBBC05" d="M6.3 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8 2 4.6 4.3 3 7.5l3.3 2.6c.8-2.4 3.1-4.2 5.7-4.2z"/></svg>
-        Google로 계속하기
-      </button>
+      <!-- 하단: 기타 SNS + 비회원 주문 -->
+      <div class="login-bottom-zone">
+        <div class="sns-row" role="group" aria-label="다른 SNS 계정으로 계속하기">
+          <button type="button" class="sns-btn sns-naver" data-login="naver" aria-label="네이버로 계속하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M15.4 12.6L8.3 3H3.5v18h5.1v-9.6l7.1 9.6h4.8V3h-5.1z"/></svg>
+            네이버
+          </button>
+          <button type="button" class="sns-btn sns-apple" data-login="apple" aria-label="Apple로 계속하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.9 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.5zM14.7 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+            Apple
+          </button>
+          <button type="button" class="sns-btn sns-google" data-login="google" aria-label="Google로 계속하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.6C4.6 19.7 8 22 12 22z"/><path fill="#FBBC05" d="M6.3 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5l3.3-2.6z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9C17 2.9 14.7 2 12 2 8 2 4.6 4.3 3 7.5l3.3 2.6c.8-2.4 3.1-4.2 5.7-4.2z"/></svg>
+            Google
+          </button>
+        </div>
+        <button type="button" class="guest-btn" data-login="guest">
+          <span class="guest-meta">
+            <strong>비회원 주문</strong>
+            <span>로그인 없이 메뉴 보기 · 주문 시 연락처만 입력</span>
+          </span>
+          <span class="guest-extra">주문번호·연락처로만 조회 · 회원 정보 미저장</span>
+          <span class="guest-go">메뉴 보러 가기 →</span>
+        </button>
+      </div>
     </div>
 
     <div class="privacy-box">
@@ -1743,7 +1843,7 @@ body.locked .toast{
       </div>
     </div>
 
-    <p class="login-foot">과일양품 단독 주문 앱 시연본 v6 · 버튼을 누르면 바로 로그인 화면을 체험합니다.</p>
+    <p class="login-foot">과일양품 단독 주문 앱 시연본 v7 · 버튼을 누르면 바로 체험합니다.</p>
   </div>
 </section>
 
@@ -1842,7 +1942,7 @@ body.locked .toast{
     </div>
 
     <p class="main-foot">
-      프로토타입 v6 시연 화면입니다 · 실제 주문 및 결제는 이뤄지지 않습니다.<br>
+      프로토타입 v7 시연 화면입니다 · 실제 주문 및 결제는 이뤄지지 않습니다.<br>
       배달팁(3,000원 / 30,000원 이상 무료)은 시연용 예시이며, 메뉴 가격은 부가세 포함입니다.<br>
       주문 순서: ① 담기 → ② 배송지 등록 → ③ 결제확인 → ④ 결제
     </p>
@@ -1909,7 +2009,8 @@ body.locked .toast{
     kakao:  { label: '카카오', color: '#E6CF00', badge: '카카오 OAuth 세션' },
     naver:  { label: '네이버', color: '#03C75A', badge: '네이버 OAuth 세션' },
     apple:  { label: 'Apple',  color: '#666666', badge: 'Apple OAuth 세션' },
-    google: { label: 'Google', color: '#4285F4', badge: 'Google OAuth 세션' }
+    google: { label: 'Google', color: '#4285F4', badge: 'Google OAuth 세션' },
+    guest:  { label: '비회원', color: '#888888', badge: '비회원 주문 (일회성)' }
   };
 
   const BRANCHES = [
@@ -2477,7 +2578,8 @@ body.locked .toast{
     });
   }
 
-  // ---------- v6: Channel add sheet (after login, once per session) ----------
+  // ---------- v6/v7: Channel add sheet (after login, once per session) ----------
+  // v7: 카카오 로그인은 동의창에서 채널 추가(선택)를 함께 안내하므로 중복 팝업을 띄우지 않고 토스트만 표시
   function openChannelAddSheet() {
     openSheet('과일 소식 받기 · 채널 추가', `
       <div class="ch-card">
@@ -2502,6 +2604,10 @@ body.locked .toast{
     $('#ch-add-link').addEventListener('click', () => { showToast('카카오톡 채널 페이지로 이동합니다 (시연)'); });
   }
   function maybeOpenChannelAddSheet() {
+    if (state.provider === 'kakao') {
+      showToast('카카오 로그인 동의창에서 채널 추가(선택)도 함께 안내해 중복 팝업을 띄우지 않아요');
+      return false;
+    }
     let shown = false;
     try { shown = sessionStorage.getItem('gyp_ch_add_shown') === '1'; } catch (e) {}
     if (shown) return false;
@@ -2571,6 +2677,44 @@ body.locked .toast{
 
   function openSessionSheet() {
     const p = PROVIDERS[state.provider] || { label: 'SNS', badge: 'SNS 세션' };
+    if (state.provider === 'guest') {
+      openSheet('비회원 주문 세션', `
+        <div class="box soft">
+          <div class="box-head">
+            <strong>${esc(p.badge)}</strong>
+            <span class="m-tag">단기 세션</span>
+          </div>
+          <p class="small muted">비회원은 주문번호·연락처로만 조회하며 회원 정보를 저장하지 않습니다.<br>배송지·휴대폰 번호는 배달 완료 후 파기됩니다.</p>
+        </div>
+        ${state.lastOrder ? `<button type="button" class="btn-secondary" id="sess-order-btn">최근 주문 상태 보기 (${esc(state.lastOrder.orderNo)})</button>` : ''}
+        <button type="button" class="btn-secondary" id="sess-kakao-btn" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <span class="kq-ico" style="width:24px;height:24px;border-radius:7px" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
+          고객지원 · 카카오톡 문의
+        </button>
+        <button type="button" class="btn-primary accent" id="sess-switch-login-btn">SNS 로그인으로 전환</button>
+        <button type="button" class="btn-secondary" id="sess-guest-exit-btn">비회원 세션 종료 (처음 화면)</button>
+        <p class="tiny faint" style="line-height:1.45">※ 비회원 주문은 주문번호·연락처로만 조회하며 회원 정보를 저장하지 않습니다.<br>※ SNS 로그인으로 전환하면 카카오·네이버·Apple·Google 계정으로 로그인할 수 있습니다.</p>
+      `);
+      const gOrdBtn = $('#sess-order-btn');
+      if (gOrdBtn) gOrdBtn.addEventListener('click', () => { closeSheet(); openFlow(4); });
+      $('#sess-kakao-btn').addEventListener('click', openKakaoInquirySheet);
+      $('#sess-switch-login-btn').addEventListener('click', () => {
+        state.provider = '';
+        lsDel('gyp_auth_provider');
+        closeSheet();
+        syncRootView();
+        showToast('SNS 로그인 화면으로 이동했어요');
+      });
+      $('#sess-guest-exit-btn').addEventListener('click', () => {
+        state.provider = '';
+        state.draft = { addr: '', detail: '', phone: '', memo: '문 앞에 놓아주세요', gate: '' };
+        lsDel('gyp_auth_provider');
+        closeSheet();
+        syncRootView();
+        showToast('비회원 세션을 종료했어요');
+      });
+      return;
+    }
     openSheet('로그인 세션 · 연동 해제', `
       <div class="box soft">
         <div class="box-head">
@@ -2741,7 +2885,14 @@ body.locked .toast{
   function renderStepAddress() {
     const d = state.draft;
     const b = branchById(state.branchId);
+    const isGuest = state.provider === 'guest';
     $('#flow-content').innerHTML = `
+      ${isGuest ? `
+      <div class="box soft">
+        <div class="box-head"><strong>비회원 주문</strong><span class="m-tag">일회성</span></div>
+        <p class="tiny muted" style="line-height:1.5">로그인 없이 진행 중이에요. <strong>주문자 휴대폰 번호</strong>는 알림톡·배달 연락에만 쓰이고 <strong>배달 완료 후 파기</strong>됩니다. 주문 조회는 주문번호·연락처로만 가능해요.</p>
+      </div>` : ''}
+
       <div class="box">
         <div class="box-head"><strong>주문 지점 체크 (필수)</strong><span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></div>
         <div class="branch-grid" id="addr-branch-grid"></div>
@@ -2770,7 +2921,7 @@ body.locked .toast{
           <input id="in-detail" type="text" placeholder="예: 101동 1204호" value="${esc(d.detail)}">
         </div>
         <div class="fld">
-          <label for="in-phone">받는 분 연락처 (필수)</label>
+          <label for="in-phone">${isGuest ? '주문자 휴대폰 번호 (필수 · 알림톡·배달 연락용, 배달 완료 후 파기)' : '받는 분 연락처 (필수)'}</label>
           <input id="in-phone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" value="${esc(d.phone)}">
         </div>
         <div class="fld">
@@ -2829,6 +2980,11 @@ body.locked .toast{
         renderStepAddress();
         return;
       }
+      if (state.provider === 'guest' && !/^01[016789]\d{7,8}$/.test(state.draft.phone.replace(/\D/g, ''))) {
+        state.addrErr = '비회원 주문은 주문자 휴대폰 번호가 필요해요. 010-0000-0000 형식으로 입력해 주세요.';
+        renderStepAddress();
+        return;
+      }
       state.addrErr = '';
       openFlow(3);
     });
@@ -2844,6 +3000,7 @@ body.locked .toast{
     const b = branchById(state.branchId);
     const p = PROVIDERS[state.provider] || { badge: 'SNS 세션' };
     const gateMask = d.gate.trim() ? '입력됨 (배달 완료 시 파기)' : '없음';
+    const isGuest = state.provider === 'guest';
 
     $('#flow-content').innerHTML = `
       <div class="box">
@@ -2852,9 +3009,9 @@ body.locked .toast{
           <button type="button" class="link-btn" id="c-edit-addr">수정</button>
         </div>
         <div class="kv-row"><span>주문 지점</span><strong>${esc(b.fullName)} (${esc(b.statusText)})</strong></div>
-        <div class="kv-row"><span>로그인 인증</span><strong>${esc(p.badge)}</strong></div>
+        <div class="kv-row"><span>${isGuest ? '주문 방식' : '로그인 인증'}</span><strong>${esc(p.badge)}</strong></div>
         <div class="kv-row"><span>배달 주소</span><strong>${esc(d.addr)} ${esc(d.detail)}</strong></div>
-        <div class="kv-row"><span>연락처</span><strong>${esc(d.phone)}</strong></div>
+        <div class="kv-row"><span>${isGuest ? '주문자 휴대폰 (알림톡·배달 연락용)' : '연락처'}</span><strong>${esc(d.phone)}</strong></div>
         <div class="kv-row"><span>요청사항</span><strong>${esc(d.memo || '없음')}</strong></div>
         <div class="kv-row"><span>공동현관 비번</span><strong>${esc(gateMask)}</strong></div>
       </div>
@@ -2893,6 +3050,10 @@ body.locked .toast{
       </div>
 
       <div style="display:flex;flex-direction:column;gap:4px">
+        ${isGuest ? `<div class="ch-note">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>
+          <span>비회원 주문은 <strong>주문번호·연락처로만 조회</strong>하며 회원 정보를 저장하지 않습니다. 주문자 휴대폰 번호는 알림톡·배달 연락용으로만 쓰고 배달 완료 후 파기됩니다.</span>
+        </div>` : ''}
         <label class="agree-row">
           <input type="checkbox" id="c-agree" ${state.agree ? 'checked' : ''}>
           <span>[필수] 주문·배달을 위해 주소·연락처·요청사항(선택 입력 포함)을 이용하며, 배달 후 파기합니다. 거래기록은 법정기간 보관합니다.</span>
@@ -2902,7 +3063,9 @@ body.locked .toast{
           <span>[필수] 주문 내용을 확인했으며, 제조 시작 후 단순 변심 취소는 제한될 수 있음에 동의합니다. (하자·오배송 제외)</span>
         </label>
       </div>
-      <p class="tiny faint" style="text-align:center;line-height:1.45">※ 탈퇴·연동 해제 안내: 앱 내 [로그인 세션]에서 즉시 해제할 수 있고, 웹 삭제 요청 경로는 출시 시 함께 안내할 예정입니다. (법정 거래기록만 분리 보관)</p>
+      <p class="tiny faint" style="text-align:center;line-height:1.45">${isGuest
+        ? '※ 비회원 주문은 회원가입·프로필 저장 없이 일회성으로 처리됩니다. 배송지·휴대폰 번호는 배달 완료 후 파기되고 법정 거래기록만 분리 보관합니다.'
+        : '※ 탈퇴·연동 해제 안내: 앱 내 [로그인 세션]에서 즉시 해제할 수 있고, 웹 삭제 요청 경로는 출시 시 함께 안내할 예정입니다. (법정 거래기록만 분리 보관)'}</p>
     `;
 
     $('#flow-foot-in').innerHTML = `
@@ -2958,6 +3121,7 @@ body.locked .toast{
         payLabel: pm.label,
         approval,
         provider: state.provider,
+        guest: state.provider === 'guest',
         addr: `${state.draft.addr} ${state.draft.detail}`,
         memo: state.draft.memo || '없음',
         items: entries.map(({ item, qty }) => ({ name: item.name, qty, amt: item.price * qty })),
@@ -3040,8 +3204,10 @@ body.locked .toast{
       <div class="box">
         <div class="box-head"><strong>결제 내역</strong></div>
         ${o.branchFullName ? `<div class="kv-row"><span>주문 지점</span><strong>${esc(o.branchFullName)}</strong></div>` : ''}
+        ${o.guest ? `<div class="kv-row"><span>주문 방식</span><strong>비회원 주문 (일회성)</strong></div>` : ''}
         <div class="kv-row"><span>결제수단</span><strong>${esc(o.payLabel)}</strong></div>
         <div class="kv-row"><span>승인번호</span><strong class="mono">${esc(o.approval)}</strong></div>
+        ${o.guest ? `<div class="kv-row"><span>주문 조회</span><strong>주문번호 + 휴대폰 번호</strong></div>` : ''}
         <div class="kv-row"><span>배송지</span><strong>${o.wiped ? '배달 완료 후 파기됨' : esc(o.addr)}</strong></div>
         <div class="kv-row"><span>요청사항</span><strong>${o.wiped ? '파기됨' : esc(o.memo)}</strong></div>
       </div>
@@ -3058,7 +3224,9 @@ body.locked .toast{
         </div>
       </div>
 
-      <p class="tiny faint" style="text-align:center;line-height:1.45">※ 탈퇴·연동 해제 안내: 앱 내 [로그인 세션]에서 SNS 연동 해제가 가능하며, 웹 삭제 요청 경로는 출시 시 함께 안내할 예정입니다. 법정 거래기록만 분리 보관합니다.</p>
+      <p class="tiny faint" style="text-align:center;line-height:1.45">${o.guest
+        ? '※ 비회원 주문은 주문번호·휴대폰 번호로만 조회할 수 있으며, 회원 정보를 저장하지 않습니다. 배송지·연락처는 배달 완료 후 파기되고 법정 거래기록만 분리 보관합니다.'
+        : '※ 탈퇴·연동 해제 안내: 앱 내 [로그인 세션]에서 SNS 연동 해제가 가능하며, 웹 삭제 요청 경로는 출시 시 함께 안내할 예정입니다. 법정 거래기록만 분리 보관합니다.'}</p>
     `;
 
     $('#flow-foot-in').innerHTML = `
@@ -3105,8 +3273,16 @@ body.locked .toast{
       state.provider = prov;
       lsSet('gyp_auth_provider', prov);
       syncRootView();
+      if (prov === 'kakao') {
+        // v7: 카카오는 동의창에서 채널 추가(선택)를 함께 안내 — 중복 시트 없이 토스트만
+        maybeOpenChannelAddSheet();
+        return;
+      }
       if (!maybeOpenChannelAddSheet()) {
-        showToast(`${PROVIDERS[prov].label} 계정으로 시작했어요 (회원 DB 미저장)`);
+        const doneMsg = prov === 'guest'
+          ? '비회원 주문으로 시작했어요 (회원 정보 미저장)'
+          : `${PROVIDERS[prov].label} 계정으로 시작했어요 (회원 DB 미저장)`;
+        showToast(doneMsg);
       }
     });
   });
