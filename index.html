@@ -4,59 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1510" media="(prefers-color-scheme: dark)">
 <title>과일양품 단독 주문</title>
 <style>
 :root{
   color-scheme: light dark;
-  --bg:#FFFFFF;
+  /* v7.1: 로고(logo-mark-badge)에서 뽑은 아이보리·브라운 브랜드 테마 */
+  --bg:#F5F2EA;
   --card:#FFFFFF;
-  --soft:#F4F4F4;
-  --soft2:#FAFAFA;
-  --line:#EBEBEB;
-  --line2:#DEDEDE;
-  --text:#111111;
-  --text2:#2B2B2B;
-  --muted:#5C5C5C;
-  --faint:#6F6F6F;
-  --key:#111111;
+  --soft:#EDE7DA;
+  --soft2:#F0EBE0;
+  --line:#E2D9C7;
+  --line2:#D4C8B2;
+  --text:#2B1B12;
+  --ink:#2B1B12;
+  --text2:#4A3326;
+  --muted:#745C4C;
+  --faint:#9B8575;
+  --key:#4A2B1A;
   --on-key:#FFFFFF;
-  --accent:#EF6253;
-  --accent-press:#D95142;
-  --accent-soft:#FFF1EF;
-  --accent-text:#C93B2C;
-  --green:#1C7A4C;
-  --green-soft:#EAF6EF;
-  --amber:#8A5300;
-  --amber-soft:#FFF5E3;
-  --shadow:0 12px 32px rgb(0 0 0 / .16);
-  --shadow-sm:0 4px 14px rgb(0 0 0 / .10);
+  --accent:#6C3E26;
+  --on-accent:#FFFFFF;
+  --accent-press:#4A2B1A;
+  --accent-soft:#F3E7DD;
+  --accent-line:#DCC4AE;
+  --accent-text:#6C3E26;
+  --green:#4C6318;
+  --green-soft:#EEF4DE;
+  --leaf:#A4C54A;
+  --amber:#E6AB20;
+  --on-amber:#2B1B12;
+  --amber-ink:#7A5600;
+  --amber-line:#DCC07E;
+  --amber-soft:#FDF5DE;
+  --danger:#B83B2A;
+  --danger-soft:#FBEAE6;
+  --shadow:0 12px 32px rgb(43 27 18 / .18);
+  --shadow-sm:0 4px 14px rgb(43 27 18 / .12);
   --maxw:960px;
   --safe-b:env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0F0F0F;
-    --card:#171717;
-    --soft:#202020;
-    --soft2:#141414;
-    --line:#272727;
-    --line2:#333333;
-    --text:#F4F4F4;
-    --text2:#E2E2E2;
-    --muted:#B5B5B5;
-    --faint:#949494;
-    --key:#F4F4F4;
-    --on-key:#111111;
-    --accent:#FF6D5E;
-    --accent-press:#E95A4B;
-    --accent-soft:#381E1B;
-    --accent-text:#FF9A90;
-    --green:#6AD69E;
-    --green-soft:#142E21;
-    --amber:#F3BE68;
-    --amber-soft:#30230D;
+    color-scheme: dark;
+    --bg:#1C1510;
+    --card:#261D17;
+    --soft:#31261E;
+    --soft2:#221A14;
+    --line:#403227;
+    --line2:#4F3E31;
+    --text:#F5F2EA;
+    --ink:#F5F2EA;
+    --text2:#E3D8C9;
+    --muted:#C0B0A1;
+    --faint:#9C8B7B;
+    --key:#F5F2EA;
+    --on-key:#1C1510;
+    --accent:#E6AB20;
+    --on-accent:#1C1510;
+    --accent-press:#D4A15A;
+    --accent-soft:#3A2C15;
+    --accent-line:#5C4A22;
+    --accent-text:#E6AB20;
+    --green:#B4D066;
+    --green-soft:#26301A;
+    --leaf:#A4C54A;
+    --amber:#E6AB20;
+    --on-amber:#1C1510;
+    --amber-ink:#F3C45C;
+    --amber-line:#6B5420;
+    --amber-soft:#33280F;
+    --danger:#F08A78;
+    --danger-soft:#3A1F1A;
     --shadow:0 12px 32px rgb(0 0 0 / .55);
     --shadow-sm:0 4px 14px rgb(0 0 0 / .45);
   }
@@ -140,63 +160,72 @@ button{cursor:pointer}
   color:var(--muted);
   background:var(--soft2);
 }
-/* v7: 상·하 반반 분할 로그인 (상단 카카오 메인 / 하단 기타 SNS · 비회원 주문) */
+/* v7.1: 브랜드 로고 쇼케이스 로그인 (로고 · 카카오 메인 · SNS 3열 · 슬림 비회원 링크) */
+.login-top{
+  justify-content:flex-end;
+}
 .login-split{
   flex:1;
   min-height:0;
   margin-top:4px;
-  display:grid;
-  grid-template-rows:minmax(auto,1fr) auto minmax(auto,1fr);
-  row-gap:8px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
 }
 .login-top-zone{
   display:flex;
   flex-direction:column;
+  gap:14px;
+  flex:none;
+}
+.login-brand-showcase{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
   gap:10px;
-  min-height:0;
+  padding:4px 0 2px;
+  text-align:center;
 }
-.login-hero{
-  flex:1;
-  min-height:96px;
-  position:relative;
-  border-radius:14px;
-  overflow:hidden;
-  background:#1A1A1A;
-}
-.login-hero img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
+.login-logo{
+  width:clamp(176px, 56vw, 224px);
+  height:auto;
   display:block;
+  object-fit:contain;
+  forced-color-adjust:none;
+  -webkit-forced-color-adjust:none;
+  filter:drop-shadow(0 8px 18px rgb(0 0 0 / .12));
 }
-.login-hero::after{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg, transparent 38%, rgb(0 0 0 / .7) 100%);
+.login-brand-title{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
 }
-.login-hero-cap{
-  position:absolute;
-  left:14px;
-  right:14px;
-  bottom:11px;
-  z-index:1;
-  color:#FFFFFF;
+.login-brand-title .b-en{
+  font-family:'Barlow Condensed', Pretendard, sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:var(--accent-text);
+  line-height:1.1;
 }
-.login-hero-cap strong{
-  display:block;
-  font-size:15.5px;
-  font-weight:800;
-  letter-spacing:-.03em;
-  line-height:1.25;
+.login-brand-title .b-ko{
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:-.05em;
+  line-height:1.15;
+  color:var(--text);
 }
-.login-hero-cap span{
-  display:block;
-  margin-top:2px;
-  font-size:11.5px;
-  color:rgb(255 255 255 / .88);
+.login-brand-title .b-slogan{
+  margin-top:1px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--muted);
+}
+@media (prefers-color-scheme: dark){
+  .login-logo{filter:drop-shadow(0 10px 24px rgb(0 0 0 / .6))}
 }
 .kakao-card{
   flex:none;
@@ -243,9 +272,8 @@ button{cursor:pointer}
 .login-bottom-zone{
   display:flex;
   flex-direction:column;
-  gap:10px;
-  min-height:0;
-  justify-content:flex-start;
+  gap:8px;
+  flex:none;
 }
 .sns-row{
   display:grid;
@@ -264,27 +292,25 @@ button{cursor:pointer}
 .sns-row .sns-btn svg{width:17px;height:17px}
 .guest-btn{
   width:100%;
-  flex:1;
-  min-height:92px;
-  max-height:280px;
-  padding:12px;
-  border-radius:16px;
-  border:1.5px solid var(--text);
-  background:var(--card);
+  flex:none;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:12px;
+  border:1px solid var(--line2);
+  background:transparent;
+  color:var(--muted);
   display:flex;
-  flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  text-align:center;
+  gap:5px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:-.01em;
   transition:transform .12s ease, background .15s ease;
 }
-.guest-btn:active{transform:scale(.985);background:var(--soft)}
-.guest-meta{display:flex;flex-direction:column;gap:2px}
-.guest-meta strong{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
-.guest-meta span{font-size:12px;color:var(--muted);line-height:1.35}
-.guest-extra{font-size:11px;color:var(--faint);line-height:1.35}
-.guest-go{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--accent-text)}
+.guest-btn:active{transform:scale(.99);background:var(--soft)}
+.guest-txt{line-height:1}
+.guest-arrow{font-size:16px;line-height:1;color:var(--faint);margin-top:-1px}
 .branch-pick-box{
   margin-top:12px;
 }
@@ -315,7 +341,7 @@ button{cursor:pointer}
   transition:border-color .15s ease, background .15s ease;
 }
 .branch-card.on{
-  border-color:var(--text);
+  border-color:var(--accent);
   background:var(--soft2);
 }
 .branch-chk{
@@ -332,9 +358,9 @@ button{cursor:pointer}
   color:#FFFFFF;
 }
 .branch-card.on .branch-chk{
-  background:var(--text);
-  border-color:var(--text);
-  color:var(--on-key);
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--on-accent);
 }
 .branch-chk svg{width:11px;height:11px;stroke:currentColor;stroke-width:3;fill:none;opacity:0}
 .branch-card.on .branch-chk svg{opacity:1}
@@ -540,7 +566,7 @@ button{cursor:pointer}
   padding:0 4px;
   border-radius:999px;
   background:var(--accent);
-  color:#FFFFFF;
+  color:var(--on-accent);
   font-size:10px;
   font-weight:800;
   display:inline-flex;
@@ -557,7 +583,7 @@ button{cursor:pointer}
 }
 .hero-sec{
   position:relative;
-  background:#1A1A1A;
+  background:#241A13;
   overflow:hidden;
 }
 .hero-track{
@@ -574,7 +600,7 @@ button{cursor:pointer}
   position:relative;
   aspect-ratio:16/10;
   max-height:420px;
-  background:#1C1C1C;
+  background:#2A1F17;
   overflow:hidden;
 }
 .hero-slide img{
@@ -718,7 +744,7 @@ button{cursor:pointer}
   padding:2px 6px;
   border-radius:4px;
   background:var(--amber-soft);
-  color:var(--amber);
+  color:var(--amber-ink);
 }
 .branch-tag-live{
   font-size:10.5px;
@@ -801,7 +827,7 @@ button{cursor:pointer}
   padding:12px 14px;
   border-radius:12px;
   background:var(--accent-soft);
-  border:1px solid rgb(239 98 83 / .24);
+  border:1px solid var(--accent-line);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -935,7 +961,7 @@ button{cursor:pointer}
   height:116px;
   border-radius:10px;
   overflow:hidden;
-  background:#1D1D1D;
+  background:#2A1F17;
   cursor:pointer;
   border:1px solid var(--line);
 }
@@ -1047,7 +1073,7 @@ button{cursor:pointer}
   height:22px;
   border-radius:999px;
   background:var(--accent);
-  color:#FFFFFF;
+  color:var(--on-accent);
   font-size:11.5px;
   font-weight:800;
   display:inline-flex;
@@ -1058,7 +1084,7 @@ button{cursor:pointer}
   flex:none;
   padding:0 18px;
   background:var(--accent);
-  color:#FFFFFF;
+  color:var(--on-accent);
   font-size:14px;
   font-weight:800;
   display:inline-flex;
@@ -1143,7 +1169,7 @@ button{cursor:pointer}
   max-height:280px;
   object-fit:cover;
   border-radius:12px;
-  background:#1D1D1D;
+  background:#2A1F17;
   display:block;
 }
 .d-title{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
@@ -1185,7 +1211,7 @@ button{cursor:pointer}
   justify-content:center;
   gap:6px;
 }
-.btn-primary.accent{background:var(--accent);color:#FFFFFF}
+.btn-primary.accent{background:var(--accent);color:var(--on-accent)}
 .btn-primary:active{opacity:.9;transform:scale(.99)}
 .btn-primary[disabled]{opacity:.4;cursor:not-allowed}
 .btn-secondary{
@@ -1344,7 +1370,7 @@ button{cursor:pointer}
   height:64px;
   border-radius:8px;
   object-fit:cover;
-  background:#1D1D1D;
+  background:#2A1F17;
   flex:none;
 }
 .cart-meta{flex:1;min-width:0}
@@ -1414,8 +1440,8 @@ button{cursor:pointer}
 .err-txt{
   font-size:12.5px;
   font-weight:700;
-  color:var(--accent-text);
-  background:var(--accent-soft);
+  color:var(--danger);
+  background:var(--danger-soft);
   padding:9px 12px;
   border-radius:8px;
 }
@@ -1678,7 +1704,7 @@ button{cursor:pointer}
   padding:12px 14px;
   border-radius:12px;
   background:var(--amber-soft);
-  border:1px solid rgb(138 83 0 / .28);
+  border:1px solid var(--amber-line);
   display:flex;
   flex-direction:column;
   gap:6px;
@@ -1690,7 +1716,7 @@ button{cursor:pointer}
   padding:2px 6px;
   border-radius:4px;
   background:var(--amber);
-  color:#FFFFFF;
+  color:var(--on-amber);
 }
 .dasan-banner strong{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
 .dasan-banner p{font-size:12.5px;color:var(--text2);line-height:1.45}
@@ -1702,14 +1728,11 @@ button{cursor:pointer}
   border:0;
   border-radius:9px;
   background:var(--amber);
-  color:#FFFFFF;
+  color:var(--on-amber);
   font-size:13px;
   font-weight:800;
 }
 .dasan-banner .db-btn:active{opacity:.88}
-@media (prefers-color-scheme: dark){
-  .dasan-banner .db-tag,.dasan-banner .db-btn{color:#1A1206}
-}
 .branch-card[disabled]{opacity:.55;cursor:not-allowed;background:var(--soft)}
 .alk-box{gap:10px}
 .alk-msg{
@@ -1750,8 +1773,8 @@ button{cursor:pointer}
   transform:translateX(-50%);
   bottom:calc(82px + var(--safe-b));
   z-index:90;
-  background:#1A1A1A;
-  color:#FFFFFF;
+  background:var(--text);
+  color:var(--bg);
   font-size:13px;
   font-weight:700;
   padding:10px 16px;
@@ -1763,9 +1786,6 @@ button{cursor:pointer}
   width:max-content;
   max-width:calc(100% - 32px);
 }
-@media (prefers-color-scheme: dark){
-  .toast{background:#F4F4F4;color:#111111}
-}
 body.locked .toast{
   top:calc(14px + env(safe-area-inset-top, 0px));
   bottom:auto;
@@ -1774,25 +1794,22 @@ body.locked .toast{
 </head>
 <body>
 
-<!-- ==================== SCREEN 1: LOGIN (v7 상·하 반반 분할) ==================== -->
+<!-- ==================== SCREEN 1: LOGIN (v7.1 로고 쇼케이스 · 카카오 메인 · 슬림 비회원) ==================== -->
 <section id="view-login" class="login-view" aria-label="로그인 및 비회원 주문">
   <div class="login-in">
     <div class="login-top">
-      <div class="brand-mark">
-        <span class="b-en">SINCE 2003</span>
-        <span class="b-ko">과일양품</span>
-      </div>
       <span class="demo-tag">프로토타입 v7</span>
     </div>
 
     <div class="login-split">
-      <!-- 상단: 카카오 메인 로그인 -->
+      <!-- 상단: 브랜드 로고 + 카카오 메인 로그인 -->
       <div class="login-top-zone">
-        <div class="login-hero">
-          <img src="img/hero.jpg" alt="과일양품 생과일빙수 대표 사진">
-          <div class="login-hero-cap">
-            <strong>1800ml 대용량 생과일빙수</strong>
-            <span>매일 새벽시장에서 직접 선별한 제철 생과일</span>
+        <div class="login-brand-showcase">
+          <img class="login-logo" src="img/logo-mark-badge.png" width="434" height="288" alt="과일양품 로고 — 바나나 배">
+          <div class="login-brand-title">
+            <span class="b-en">SINCE 2003</span>
+            <strong class="b-ko">과일양품</strong>
+            <span class="b-slogan">생과일 1,800mL 대용량 빙수</span>
           </div>
         </div>
         <div class="kakao-card">
@@ -1809,7 +1826,7 @@ body.locked .toast{
 
       <div class="sns-divider">또는 다른 방법으로 시작</div>
 
-      <!-- 하단: 기타 SNS + 비회원 주문 -->
+      <!-- 하단: 기타 SNS + 슬림 비회원 주문 -->
       <div class="login-bottom-zone">
         <div class="sns-row" role="group" aria-label="다른 SNS 계정으로 계속하기">
           <button type="button" class="sns-btn sns-naver" data-login="naver" aria-label="네이버로 계속하기">
@@ -1826,12 +1843,8 @@ body.locked .toast{
           </button>
         </div>
         <button type="button" class="guest-btn" data-login="guest">
-          <span class="guest-meta">
-            <strong>비회원 주문</strong>
-            <span>로그인 없이 메뉴 보기 · 주문 시 연락처만 입력</span>
-          </span>
-          <span class="guest-extra">주문번호·연락처로만 조회 · 회원 정보 미저장</span>
-          <span class="guest-go">메뉴 보러 가기 →</span>
+          <span class="guest-txt">로그인 없이 비회원 주문하기</span>
+          <span class="guest-arrow" aria-hidden="true">›</span>
         </button>
       </div>
     </div>
@@ -2011,7 +2024,7 @@ body.locked .toast{
     naver:  { label: '네이버', color: '#03C75A', badge: '네이버 OAuth 세션' },
     apple:  { label: 'Apple',  color: '#666666', badge: 'Apple OAuth 세션' },
     google: { label: 'Google', color: '#4285F4', badge: 'Google OAuth 세션' },
-    guest:  { label: '비회원', color: '#888888', badge: '비회원 주문 (일회성)' }
+    guest:  { label: '비회원', color: '#9B8575', badge: '비회원 주문 (일회성)' }
   };
 
   const BRANCHES = [
@@ -2739,7 +2752,7 @@ body.locked .toast{
         카카오채널 추가 · 과일 소식 받기
       </a>
       <button type="button" class="btn-secondary" id="sess-logout-btn">로그아웃 (세션 종료)</button>
-      <button type="button" class="btn-secondary" id="sess-unlink-btn" style="border-color:rgb(239 98 83 / .45);color:var(--accent-text)">SNS 연동 해제 (계정 삭제 · 앱스토어 필수)</button>
+      <button type="button" class="btn-secondary" id="sess-unlink-btn" style="border-color:var(--accent-line);color:var(--accent-text)">SNS 연동 해제 (계정 삭제 · 앱스토어 필수)</button>
       <p class="tiny faint" style="line-height:1.45">※ 실제 출시 시 연동 해제(탈퇴)는 재인증 후 각 SNS(카카오·네이버·Apple·Google) revoke API를 호출하며, 법정 거래기록(5년/3년)만 분리 보관합니다.</p>
     `);
     const ordBtn = $('#sess-order-btn');
