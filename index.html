@@ -1637,6 +1637,7 @@ button{cursor:pointer}
 }
 .kq-note .ico{width:15px;height:15px;margin-top:1px;color:var(--muted)}
 .sheet-foot a.btn-primary{flex:none;text-decoration:none}
+.sheet-body a.btn-secondary{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .ch-card{
   display:flex;
   align-items:center;
@@ -2691,6 +2692,10 @@ body.locked .toast{
           <span class="kq-ico" style="width:24px;height:24px;border-radius:7px" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
           고객지원 · 카카오톡 문의
         </button>
+        <a class="btn-secondary" id="sess-ch-add" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener">
+          <span class="kq-ico" style="width:24px;height:24px;border-radius:7px" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
+          카카오채널 추가 · 과일 소식 받기
+        </a>
         <button type="button" class="btn-primary accent" id="sess-switch-login-btn">SNS 로그인으로 전환</button>
         <button type="button" class="btn-secondary" id="sess-guest-exit-btn">비회원 세션 종료 (처음 화면)</button>
         <p class="tiny faint" style="line-height:1.45">※ 비회원 주문은 주문번호·연락처로만 조회하며 회원 정보를 저장하지 않습니다.<br>※ SNS 로그인으로 전환하면 카카오·네이버·Apple·Google 계정으로 로그인할 수 있습니다.</p>
@@ -2698,6 +2703,7 @@ body.locked .toast{
       const gOrdBtn = $('#sess-order-btn');
       if (gOrdBtn) gOrdBtn.addEventListener('click', () => { closeSheet(); openFlow(4); });
       $('#sess-kakao-btn').addEventListener('click', openKakaoInquirySheet);
+      $('#sess-ch-add').addEventListener('click', () => showToast('카카오톡 채널 페이지로 이동합니다 (시연)'));
       $('#sess-switch-login-btn').addEventListener('click', () => {
         state.provider = '';
         lsDel('gyp_auth_provider');
@@ -2728,6 +2734,10 @@ body.locked .toast{
         <span class="kq-ico" style="width:24px;height:24px;border-radius:7px" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
         고객지원 · 카카오톡 문의
       </button>
+      <a class="btn-secondary" id="sess-ch-add" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener">
+        <span class="kq-ico" style="width:24px;height:24px;border-radius:7px" aria-hidden="true"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path fill="#191919" d="${KAKAO_ICO_PATH}"/></svg></span>
+        카카오채널 추가 · 과일 소식 받기
+      </a>
       <button type="button" class="btn-secondary" id="sess-logout-btn">로그아웃 (세션 종료)</button>
       <button type="button" class="btn-secondary" id="sess-unlink-btn" style="border-color:rgb(239 98 83 / .45);color:var(--accent-text)">SNS 연동 해제 (계정 삭제 · 앱스토어 필수)</button>
       <p class="tiny faint" style="line-height:1.45">※ 실제 출시 시 연동 해제(탈퇴)는 재인증 후 각 SNS(카카오·네이버·Apple·Google) revoke API를 호출하며, 법정 거래기록(5년/3년)만 분리 보관합니다.</p>
@@ -2735,6 +2745,7 @@ body.locked .toast{
     const ordBtn = $('#sess-order-btn');
     if (ordBtn) ordBtn.addEventListener('click', () => { closeSheet(); openFlow(4); });
     $('#sess-kakao-btn').addEventListener('click', openKakaoInquirySheet);
+    $('#sess-ch-add').addEventListener('click', () => showToast('카카오톡 채널 페이지로 이동합니다 (시연)'));
     $('#sess-logout-btn').addEventListener('click', () => {
       state.provider = '';
       lsDel('gyp_auth_provider');
