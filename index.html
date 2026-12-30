@@ -8,6 +8,7 @@
 <title>과일양품 단독 주문</title>
 <style>
 :root{
+  /* v7.4 문구 정정: 지점 표기를 '강동점'으로 전면 통일 (내부 id gangdong·다산점 표기는 유지) */
   /* v7.3: 아이보리(#F5F2EA) 바탕 확정 — 폰 다크모드에서도 항상 라이트 아이보리 테마 고정 (v7.2 다크 변형 백업: work/gwail-yangpum-app-v7.2-dark.bak.html) */
   color-scheme: light;
   /* v7.1: 로고(logo-mark-badge)에서 뽑은 아이보리·브라운 브랜드 테마 */
@@ -1904,7 +1905,7 @@ body.locked .toast{
         <span class="name">과일양품</span>
       </button>
       <button type="button" class="store-pill" id="btn-store">
-        <span id="store-label">강동 본점</span>
+        <span id="store-label">강동점</span>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <button type="button" class="kq-pill" id="btn-kakao-inq" aria-label="카카오톡 문의">
@@ -1944,7 +1945,7 @@ body.locked .toast{
       <div class="branch-inline" id="main-branch-grid" aria-label="주문 지점 체크"></div>
       <div class="store-strip-top">
         <div class="store-strip-main">
-          <strong id="strip-title">과일양품 강동 본점 <span class="branch-tag-live">영업 중</span></strong>
+          <strong id="strip-title">과일양품 강동점 <span class="branch-tag-live">영업 중</span></strong>
           <span id="strip-sub">매일 12:00 ~ 01:00 · 서울 강동구 상암로67길 5 2층</span>
         </div>
         <div class="store-strip-badges">
@@ -1959,8 +1960,8 @@ body.locked .toast{
     <div class="dasan-banner" id="dasan-banner" hidden role="status">
       <span class="db-tag">주문 준비 중</span>
       <strong>2027년 5월 오픈 목표 · 주문 준비 중</strong>
-      <p>다산점은 2027년 5월 오픈 목표 · 주문 준비 중입니다.<br>강동 본점으로 바꿔 주문해 주세요.</p>
-      <button type="button" class="db-btn" data-goto-gangdong>강동 본점으로 바꾸기</button>
+      <p>다산점은 2027년 5월 오픈 목표 · 주문 준비 중입니다.<br>강동점으로 바꿔 주문해 주세요.</p>
+      <button type="button" class="db-btn" data-goto-gangdong>강동점으로 바꾸기</button>
     </div>
 
     <!-- Active Order Bar (after checkout) -->
@@ -2064,8 +2065,8 @@ body.locked .toast{
   const BRANCHES = [
     {
       id: 'gangdong',
-      name: '강동 본점',
-      fullName: '과일양품 강동 본점',
+      name: '강동점',
+      fullName: '과일양품 강동점',
       orderable: true,
       shortSub: '영업 중 · 명일동',
       statusText: '영업 중',
@@ -2100,7 +2101,7 @@ body.locked .toast{
   const branchOrderable = (id = state.branchId) => branchById(id).orderable !== false;
   const KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_kMZSn';
   const KAKAO_ICO_PATH = 'M12 3.5c-5.25 0-9.5 3.32-9.5 7.42 0 2.66 1.8 4.99 4.5 6.3l-.95 3.53c-.08.3.26.54.52.36l4.18-2.78c.41.04.83.06 1.25.06 5.25 0 9.5-3.32 9.5-7.42S17.25 3.5 12 3.5z';
-  const DASAN_BLOCK_MSG = '다산점은 2027년 5월 오픈 목표 · 주문 준비 중입니다. 강동 본점으로 바꿔 주문해 주세요.';
+  const DASAN_BLOCK_MSG = '다산점은 2027년 5월 오픈 목표 · 주문 준비 중입니다. 강동점으로 바꿔 주문해 주세요.';
 
   function renderBranchCards(targetEl, currentId, attrName='data-branch', opts={}) {
     if (!targetEl) return;
@@ -2119,7 +2120,7 @@ body.locked .toast{
   }
 
   const SLIDES = [
-    { img: 'img/hero.jpg', kicker: 'SIGNATURE', title: '과일양품 1,800mL', sub: '새벽시장 제철 생과일 · 강동 본점' },
+    { img: 'img/hero.jpg', kicker: 'SIGNATURE', title: '과일양품', sub: '새벽시장 제철 생과일 · 강동점' },
     { img: 'img/strawberry.jpg', kicker: 'STRAWBERRY', title: '빼곡한 딸기빙수', sub: '생딸기를 빈틈없이' },
     { img: 'img/mango.jpg', kicker: 'APPLE MANGO', title: '페루산 애플망고빙수', sub: '부드러운 과육, 짙은 향' },
     { img: 'img/mango_gold.jpg', kicker: 'GOLD MANGO', title: '태국산 골드망고빙수', sub: '매끈한 과육, 은은한 단맛' },
@@ -2356,7 +2357,7 @@ body.locked .toast{
     renderCartBar();
     if (state.flowStep === 1 || state.flowStep === 2 || state.flowStep === 3) renderFlow();
     if (showMsg) {
-      showToast(b.orderable === false ? '다산점 미리보기 (2027년 5월 오픈 목표 · 주문 준비 중)' : '강동 본점으로 선택했어요');
+      showToast(b.orderable === false ? '다산점 미리보기 (2027년 5월 오픈 목표 · 주문 준비 중)' : '강동점으로 선택했어요');
     }
   }
 
@@ -2576,8 +2577,8 @@ body.locked .toast{
     const foot = m.soldout
       ? `<button type="button" class="btn-primary" disabled>시즌 종료로 주문할 수 없어요</button>`
       : (blocked
-        ? `<button type="button" class="btn-primary" disabled>주문 준비 중 · 강동 본점만 주문 가능</button>
-           <button type="button" class="btn-secondary" data-goto-gangdong>강동 본점으로 바꾸기</button>`
+        ? `<button type="button" class="btn-primary" disabled>주문 준비 중 · 강동점만 주문 가능</button>
+           <button type="button" class="btn-secondary" data-goto-gangdong>강동점으로 바꾸기</button>`
         : `<div class="d-cta-row">
              <div class="stepper light">
                <button type="button" id="d-minus" aria-label="수량 줄이기">−</button>
@@ -2606,7 +2607,7 @@ body.locked .toast{
     const cur = state.branchId;
     const inFlow = state.flowStep >= 1 && state.flowStep <= 3;
     openSheet('주문 지점 선택', `
-      <p class="small muted">${inFlow ? '주문할 지점을 선택해 주세요. 주문은 지금 강동 본점에서만 받을 수 있어요.' : '주문할 지점을 선택해 주세요. 지점별 영업 상태와 배달 권역이 분리됩니다.'}</p>
+      <p class="small muted">${inFlow ? '주문할 지점을 선택해 주세요. 주문은 지금 강동점에서만 받을 수 있어요.' : '주문할 지점을 선택해 주세요. 지점별 영업 상태와 배달 권역이 분리됩니다.'}</p>
       <div style="display:flex;flex-direction:column;gap:10px" id="sheet-branch-list">
         ${BRANCHES.map((b) => {
           const blocked = inFlow && b.orderable === false;
@@ -2616,14 +2617,14 @@ body.locked .toast{
             <span class="branch-meta" style="gap:3px;flex:1">
               <strong style="display:flex;align-items:center;gap:6px;font-size:14.5px;flex-wrap:wrap">${esc(b.fullName)} <span class="${esc(b.statusCls)}">${esc(b.statusText)}</span></strong>
               <span style="font-size:12px">${esc(b.addr)}</span>
-              <span style="font-size:11.5px">${esc(blocked ? '오픈 준비 중 · 주문은 강동 본점에서' : b.hours)}</span>
+              <span style="font-size:11.5px">${esc(blocked ? '오픈 준비 중 · 주문은 강동점에서' : b.hours)}</span>
             </span>
           </button>
         `;
         }).join('')}
       </div>
       <div class="box soft">
-        <p class="tiny muted" style="line-height:1.5">※ 강동 본점·다산점은 <strong>동일 사업자(지점 추가)</strong> 기준 포트원 V2 서브 MID로 정산 분리 예정입니다. 다산점은 2027년 5월 오픈 목표 · 주문 준비 중으로, 지금은 강동 본점에서만 주문할 수 있어요.</p>
+        <p class="tiny muted" style="line-height:1.5">※ 강동점·다산점은 <strong>동일 사업자(지점 추가)</strong> 기준 포트원 V2 서브 MID로 정산 분리 예정입니다. 다산점은 2027년 5월 오픈 목표 · 주문 준비 중으로, 지금은 강동점에서만 주문할 수 있어요.</p>
       </div>
     `);
     $$('[data-sheet-branch]').forEach((btn) => {
@@ -2676,7 +2677,7 @@ body.locked .toast{
   function openKakaoInquirySheet() {
     let sel = state.branchId === 'dasan' ? 'dasan' : 'gangdong';
     const opts = [
-      { id: 'gangdong', label: '강동 본점 문의하기', sub: '영업 중 · 매일 12:00 ~ 01:00' },
+      { id: 'gangdong', label: '강동점 문의하기', sub: '영업 중 · 매일 12:00 ~ 01:00' },
       { id: 'dasan', label: '다산점 문의하기', sub: '2027.05 오픈 목표 · 주문 준비 중' }
     ];
     openSheet('카카오톡 문의', `
@@ -2698,13 +2699,13 @@ body.locked .toast{
         <span>카카오톡 1:1 채팅으로 연결됩니다. 주문 문의 시 주문번호를 알려주세요.</span>
       </div>
     `, `
-      <a class="btn-primary accent" id="kq-open-link" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener" style="flex:none;text-decoration:none">강동 본점 · 카카오톡 문의 열기</a>
+      <a class="btn-primary accent" id="kq-open-link" href="${KAKAO_CHANNEL_URL}" target="_blank" rel="noopener" style="flex:none;text-decoration:none">강동점 · 카카오톡 문의 열기</a>
       <p class="tiny faint" style="text-align:center;line-height:1.45">과일양품 카카오톡 통합 채널 · pf.kakao.com/_kMZSn</p>
     `);
     const link = $('#kq-open-link');
     const sync = () => {
       const o = opts.find((x) => x.id === sel) || opts[0];
-      link.textContent = `${o.id === 'dasan' ? '다산점' : '강동 본점'} · 카카오톡 문의 열기`;
+      link.textContent = `${o.id === 'dasan' ? '다산점' : '강동점'} · 카카오톡 문의 열기`;
       $$('[data-inq-branch]').forEach((b) => {
         const on = b.dataset.inqBranch === sel;
         b.classList.toggle('on', on);
@@ -2713,7 +2714,7 @@ body.locked .toast{
     };
     sync();
     $$('[data-inq-branch]').forEach((b) => b.addEventListener('click', () => { sel = b.dataset.inqBranch; sync(); }));
-    link.addEventListener('click', () => showToast(`${sel === 'dasan' ? '다산점' : '강동 본점'} 카카오톡 문의 페이지로 이동합니다 (시연)`));
+    link.addEventListener('click', () => showToast(`${sel === 'dasan' ? '다산점' : '강동점'} 카카오톡 문의 페이지로 이동합니다 (시연)`));
   }
 
   // ---------- v6: Dasan order-block sheet ----------
@@ -2723,9 +2724,9 @@ body.locked .toast{
         <div class="box-head"><strong>2027년 5월 오픈 목표 · 주문 준비 중</strong><span class="branch-tag-pre">준비 중</span></div>
         <p class="small" style="color:var(--text2);line-height:1.55">${esc(DASAN_BLOCK_MSG)}</p>
       </div>
-      <p class="tiny faint" style="line-height:1.45">다산점의 지점 정보와 메뉴는 미리 둘러볼 수 있지만, 담기·결제·주문 접수는 지금은 강동 본점에서만 가능합니다.</p>
+      <p class="tiny faint" style="line-height:1.45">다산점의 지점 정보와 메뉴는 미리 둘러볼 수 있지만, 담기·결제·주문 접수는 지금은 강동점에서만 가능합니다.</p>
     `, `
-      <button type="button" class="btn-primary accent" data-goto-gangdong>강동 본점으로 바꾸기</button>
+      <button type="button" class="btn-primary accent" data-goto-gangdong>강동점으로 바꾸기</button>
       <button type="button" class="btn-secondary" id="dasan-block-close">다산점 정보만 둘러보기</button>
     `);
     $('#dasan-block-close').addEventListener('click', closeSheet);
@@ -3339,7 +3340,7 @@ body.locked .toast{
         <div class="box-head"><strong>알림톡 안내 미리보기</strong><span class="m-tag hot">정보성 전용</span></div>
         <div class="alk-msg">
           <div class="alk-top"><span class="alk-badge">카카오 알림톡</span><span class="tiny faint">미리보기</span></div>
-          <p class="alk-txt">[과일양품] ${esc(o.branchName || '강동 본점')}에서 주문을 접수했습니다.<br>주문번호: ${esc(o.orderNo)}</p>
+          <p class="alk-txt">[과일양품] ${esc(o.branchName || '강동점')}에서 주문을 접수했습니다.<br>주문번호: ${esc(o.orderNo)}</p>
           <button type="button" class="alk-view-btn" id="alk-view-btn">주문 상태 보기</button>
         </div>
         <p class="tiny faint" style="line-height:1.45">실제 서비스에서는 승인된 정보성 알림톡만 발송됩니다(쿠폰·홍보 광고는 별도 채널 메시지로 분리).</p>
