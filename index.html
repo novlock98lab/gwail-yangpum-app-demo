@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1510" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EA">
 <title>과일양품 단독 주문</title>
 <style>
 :root{
-  color-scheme: light dark;
+  /* v7.3: 아이보리(#F5F2EA) 바탕 확정 — 폰 다크모드에서도 항상 라이트 아이보리 테마 고정 (v7.2 다크 변형 백업: work/gwail-yangpum-app-v7.2-dark.bak.html) */
+  color-scheme: light;
   /* v7.1: 로고(logo-mark-badge)에서 뽑은 아이보리·브라운 브랜드 테마 */
   --bg:#F5F2EA;
   --card:#FFFFFF;
@@ -45,44 +45,9 @@
   --maxw:960px;
   --safe-b:env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    color-scheme: dark;
-    --bg:#1C1510;
-    --card:#261D17;
-    --soft:#31261E;
-    --soft2:#221A14;
-    --line:#403227;
-    --line2:#4F3E31;
-    --text:#F5F2EA;
-    --ink:#F5F2EA;
-    --text2:#E3D8C9;
-    --muted:#C0B0A1;
-    --faint:#9C8B7B;
-    --key:#F5F2EA;
-    --on-key:#1C1510;
-    --accent:#E6AB20;
-    --on-accent:#1C1510;
-    --accent-press:#D4A15A;
-    --accent-soft:#3A2C15;
-    --accent-line:#5C4A22;
-    --accent-text:#E6AB20;
-    --green:#B4D066;
-    --green-soft:#26301A;
-    --leaf:#A4C54A;
-    --amber:#E6AB20;
-    --on-amber:#1C1510;
-    --amber-ink:#F3C45C;
-    --amber-line:#6B5420;
-    --amber-soft:#33280F;
-    --danger:#F08A78;
-    --danger-soft:#3A1F1A;
-    --shadow:0 12px 32px rgb(0 0 0 / .55);
-    --shadow-sm:0 4px 14px rgb(0 0 0 / .45);
-  }
-}
+/* v7.3: @media (prefers-color-scheme: dark) 테마 블록 제거 — 아이보리 바탕 고정 */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; background:#F5F2EA; color-scheme:light}
 body{
   margin:0;
   background:var(--bg);
@@ -171,7 +136,7 @@ button{cursor:pointer}
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:10px;
+  gap:19px; /* v7.3: 카카오 카드 ↔ '또는 다른 방법으로 시작' ↔ SNS 묶음 19px 여백 리듬 */
 }
 .login-top-zone{
   display:flex;
@@ -211,16 +176,7 @@ button{cursor:pointer}
   forced-color-adjust:none;
   -webkit-forced-color-adjust:none;
 }
-@media (prefers-color-scheme: dark){
-  .login-logo-circle{
-    border-color:rgba(245,242,234,0.22);
-    box-shadow:0 12px 28px rgb(0 0 0 / .55);
-  }
-}
-@media (max-height: 820px){
-  .login-logo-circle{width:136px;height:136px}
-  .login-split{gap:8px}
-}
+/* v7.3: 짧은 화면(≤820px 높이) 전용 미세 조정은 로그인 스타일 끝(@media max-height:820px)에서 한 번에 처리 */
 .login-brand-title{
   display:flex;
   flex-direction:column;
@@ -244,13 +200,13 @@ button{cursor:pointer}
 }
 .kakao-card{
   flex:none;
-  border-radius:16px;
+  border-radius:18px;
   background:#FFFBE0;
   border:1.5px solid #EFD84A;
-  padding:12px;
+  padding:20px 16px; /* v7.3: 카카오 카드 확대 (≈162px) */
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:14px;
 }
 .kc-copy h1{
   font-size:20px;
@@ -260,31 +216,25 @@ button{cursor:pointer}
   color:#191919;
 }
 .kc-copy p{
-  margin-top:3px;
-  font-size:11.5px;
+  margin-top:4px;
+  font-size:12px;
   font-weight:600;
   color:#6A5A00;
-  line-height:1.4;
+  line-height:1.35;
+  letter-spacing:-.025em; /* 390px 1줄 유지(약 5px 여유) */
 }
 .kc-copy p strong{font-weight:900;color:#191919}
 .kc-copy p .nw{white-space:nowrap}
 .sns-btn.kakao-main{
-  min-height:56px;
-  border-radius:12px;
-  font-size:16px;
+  min-height:62px; /* v7.3: 56 → 62px */
+  border-radius:14px;
+  font-size:17px;
   font-weight:900;
   letter-spacing:-.02em;
-  gap:9px;
+  gap:10px;
   box-shadow:0 4px 14px rgb(254 229 0 / .38);
 }
-.sns-btn.kakao-main svg{width:22px;height:22px}
-@media (prefers-color-scheme: dark){
-  .kakao-card{background:#2B2708;border-color:#6A5D00}
-  .kc-copy h1{color:#FEF6A8}
-  .kc-copy p{color:#DDD180}
-  .kc-copy p strong{color:#FEE500}
-  .sns-btn.kakao-main{box-shadow:0 4px 14px rgb(0 0 0 / .45)}
-}
+.sns-btn.kakao-main svg{width:24px;height:24px}
 .login-bottom-zone{
   display:flex;
   flex-direction:column;
@@ -420,12 +370,9 @@ button{cursor:pointer}
 .sns-kakao{background:#FEE500;color:#191919}
 .sns-naver{background:#03C75A;color:#FFFFFF}
 .sns-apple{background:#111111;color:#FFFFFF;border-color:#111111}
-@media (prefers-color-scheme: dark){
-  .sns-apple{background:#FFFFFF;color:#111111;border-color:#FFFFFF}
-}
 .sns-google{background:#FFFFFF;color:#1F1F1F;border-color:#DADCE0}
 .privacy-box{
-  margin-top:10px;
+  margin-top:3px; /* login-split gap 19px + 3px = 비회원 버튼 ↔ DB 미저장 박스 22px */
   flex:none;
   padding:9px 12px;
   border-radius:10px;
@@ -444,6 +391,21 @@ button{cursor:pointer}
   text-align:center;
   font-size:11px;
   color:var(--faint);
+}
+/* v7.3: 짧은 화면(360×800 등, 높이 ≤820px)에서만 여백·원 크기를 살짝 줄여 스크롤 0 유지 */
+@media (max-height: 820px){
+  .login-in{padding:10px 20px calc(14px + var(--safe-b))}
+  .login-logo-circle{width:136px;height:136px}
+  .login-brand-showcase{gap:6px}
+  .login-brand-title .b-ko{font-size:24px}
+  .login-top-zone{gap:8px}
+  .login-split{gap:13px}
+  .kakao-card{padding:14px;gap:10px}
+  .kc-copy p{font-size:11px}
+  .sns-btn.kakao-main{min-height:56px;font-size:16px}
+  .sns-btn.kakao-main svg{width:22px;height:22px}
+  .privacy-box{padding:8px 11px}
+  .login-foot{padding-top:6px}
 }
 
 /* ---------- Screen 2: Main Catalog ---------- */
@@ -1865,13 +1827,14 @@ body.locked .toast{
           <span class="guest-arrow" aria-hidden="true">›</span>
         </button>
       </div>
-    </div>
 
-    <div class="privacy-box">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>
-      <div>
-        <strong>별도 회원가입·회원 프로필 DB 미저장</strong>
-        <span>SNS 인증은 단기 세션으로만 쓰이며, 배달용 배송지·공동현관 비번은 완료 후 파기됩니다. 법정 거래기록만 별도 보관해요.</span>
+      <!-- v7.3: DB 미저장 안내 박스도 같은 여백 리듬 안(비회원 버튼 아래 22px)으로 이동 -->
+      <div class="privacy-box">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>
+        <div>
+          <strong>별도 회원가입·회원 프로필 DB 미저장</strong>
+          <span>SNS 인증은 단기 세션으로만 쓰이며, 배달용 배송지·공동현관 비번은 완료 후 파기됩니다. 법정 거래기록만 별도 보관해요.</span>
+        </div>
       </div>
     </div>
 
